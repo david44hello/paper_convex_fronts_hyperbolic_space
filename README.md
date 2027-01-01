@@ -1,0 +1,24 @@
+# The Front Inequality Holds in Hyperbolic Space, Fails in Variable Curvature from Dimension Four
+
+**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v1` (2027-01-01)  
+**Permanent record:** https://mathpreprints.org/CZFLK.SFFDX  
+**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25856158  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25856157
+
+## Abstract
+
+This paper consists of two mathematically independent parts studying sharp Blaschke–Santaló type inequalities and variational mechanisms motivated by the Burns–Katok marked length spectrum rigidity conjecture. In Part I, let S be a closed convex hypersurface in a negatively curved Hadamard manifold of dimension n = d + 1 whose inward unit normals each have d focal times, all reached inside S. We study the integral of a density built from the angular speeds of the front at its focal points, each evaluated at its own focal time. In dimensions two and three this integral is at most the volume of the unit sphere S^d, by Gauss–Bonnet and by a theorem of D'Ambrosio, and the same sharp bound in every negatively curved space would imply the Burns–Katok conjecture. We prove the bound in hyperbolic space of every dimension n ≥ 4 and show that from dimension four on it is false in variable negative curvature, including on universal covers of closed negatively curved manifolds and, in dimension four, for reversal-symmetric fronts. In hyperbolic space the bound gives an inequality between curvature integrals for any closed connected smooth hypersurface in dimension n ≥ 4 with principal curvatures greater than one, following from a stronger Blaschke–Santaló type product bound on its forward and backward visual volumes via a theorem of Guan, Viaclovsky, and Wang on the Schouten tensor. For small fronts the bound holds to second order in every negatively curved metric, and near flat space we obtain an exact first-variation formula for fronts of any size, proving the bound to first order when the negative of the linearized curvature is formed from convex Hessians and for pointwise 2-pinching in dimension four while yielding the counterexamples via circle-symmetric fronts. In Part II, we consider smooth deformations of a closed Finsler manifold that preserve its geodesic flow up to strict contact conjugacy. The Holmes–Thompson volume stays constant while the first variation of the Busemann volume is −2n times the integral of Shen's S-curvature against the generator with positive weight, so the critical points are exactly the metrics of vanishing S-curvature. When the geodesic flow has a dense orbit, these are precisely the Riemannian metrics, and constant S-curvature implies Riemannian without additional assumptions on conjugate points or Green bundles; the second variation at a Riemannian metric depends only on spherical harmonics, and any reversible Finsler metric on a closed manifold whose Anosov geodesic flow is time-conjugate to the Anosov geodesic flow of a closed Riemannian manifold has Busemann volume at least the Riemannian volume, with equality only if it is Riemannian. Neither part proves or disproves the unrestricted Burns–Katok conjecture in dimensions four and above.
+
+## Contents
+
+- `paper/convex_fronts_hyperbolic_space_v1.pdf`: the paper (v1, 20 pages).
+- `paper/convex_fronts_hyperbolic_space_v1.tex`: its LaTeX source.
+- `SHA256SUMS`: checksums of the files.
+
+## License
+
+- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+
+<!-- TIMESTAMP_PROOFS_START -->
+<!-- TIMESTAMP_PROOFS_END -->

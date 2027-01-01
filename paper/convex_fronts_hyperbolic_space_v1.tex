@@ -1,0 +1,823 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={The Front Inequality Holds in Hyperbolic Space, Fails in Variable Curvature from Dimension Four},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[The Front Inequality in Hyperbolic Space and Variable Curvature]{The Front Inequality Holds in Hyperbolic Space, Fails in Variable Curvature from Dimension Four}
+\author{Dave Goel}
+\subjclass[2020]{Primary 53C24; Secondary 53C42, 53C60, 37D40}
+\keywords{convex fronts, hyperbolic space, Blaschke--Santal\'o inequality, Schouten tensor, Burns--Katok conjecture, Finsler metrics, S-curvature, Busemann volume}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25856158}{January 1, 2027, 02:20 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/CZFLK.SFFDX}{mathpreprints.org/CZFLK.SFFDX}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+This paper consists of two mathematically independent parts studying sharp Blaschke--Santal\'o type inequalities and variational mechanisms motivated by the Burns--Katok marked length spectrum rigidity conjecture. In Part~I, let $S$ be a closed convex hypersurface in a negatively curved Hadamard manifold of dimension $n=d+1$ whose inward unit normals each have $d$ focal times, all reached inside $S$. We study the integral of a density built from the angular speeds of the front at its focal points, each evaluated at its own focal time. In dimensions two and three this integral is at most the volume of the unit sphere $S^d$, by Gauss--Bonnet and by a theorem of D'Ambrosio, and the same sharp bound in every negatively curved space would imply the Burns--Katok conjecture. We prove the bound in hyperbolic space of every dimension $n\ge4$ and show that from dimension four on it is false in variable negative curvature, including on universal covers of closed negatively curved manifolds and, in dimension four, for reversal-symmetric fronts. In hyperbolic space the bound gives an inequality between curvature integrals for any closed connected smooth hypersurface in dimension $n\ge4$ with principal curvatures greater than one, following from a stronger Blaschke--Santal\'o type product bound on its forward and backward visual volumes via a theorem of Guan, Viaclovsky, and Wang on the Schouten tensor. For small fronts the bound holds to second order in every negatively curved metric, and near flat space we obtain an exact first-variation formula for fronts of any size, proving the bound to first order when the negative of the linearized curvature is formed from convex Hessians and for pointwise $2$-pinching in dimension four while yielding the counterexamples via circle-symmetric fronts. In Part~II, we consider smooth deformations of a closed Finsler manifold that preserve its geodesic flow up to strict contact conjugacy. The Holmes--Thompson volume stays constant while the first variation of the Busemann volume is $-2n$ times the integral of Shen's S-curvature against the generator with positive weight, so the critical points are exactly the metrics of vanishing S-curvature. When the geodesic flow has a dense orbit, these are precisely the Riemannian metrics, and constant S-curvature implies Riemannian without additional assumptions on conjugate points or Green bundles; the second variation at a Riemannian metric depends only on spherical harmonics, and any reversible Finsler metric on a closed manifold whose Anosov geodesic flow is time-conjugate to the Anosov geodesic flow of a closed Riemannian manifold has Busemann volume at least the Riemannian volume, with equality only if it is Riemannian. Neither part proves or disproves the unrestricted Burns--Katok conjecture in dimensions four and above.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/CZFLK.SFFDX}{mathpreprints.org/CZFLK.SFFDX} and \href{https://github.com/david44hello/paper_convex_fronts_hyperbolic_space/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2027-01-01, 02:20 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25856158}{doi:10.5281/zenodo.25856158} (latest \href{https://doi.org/10.5281/zenodo.25856157}{25856157}) \textperiodcentered{} \href{https://github.com/david44hello/paper_convex_fronts_hyperbolic_space/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_convex_fronts_hyperbolic_space/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+
+The Burns--Katok conjecture \cite{BK} asks whether two smooth closed connected negatively curved Riemannian manifolds with the same marked length spectrum must be isometric. It is settled for surfaces by Otal \cite{O} and Croke \cite{C}, and in dimension three by the preprint of D'Ambrosio \cite{D}, while in dimensions four and higher the unrestricted conjecture remains open. This paper contains two mathematically independent parts investigating sharp Blaschke--Santal\'o type volume mechanisms motivated by the conjecture: convex fronts in hyperbolic space and variable negative curvature (Part~I, Sections~\ref{sec:implication}--\ref{sec:fails}), and Busemann volume on Finsler metrics sharing a geodesic flow (Part~II, Section~\ref{sec:finsler}). Part~II is completely self-contained and independent of Part~I, and the main geometric theorems of Part~I (Theorems~\ref{hyperbolic}--\ref{fails}) use no marked-length machinery; only Theorem~\ref{implication} and the concluding remark on rigid four-dimensional targets invoke earlier marked-length results. Neither part proves a new case of, or gives a counterexample to, the Burns--Katok conjecture.
+
+\subsection*{Part I: Convex fronts in hyperbolic space and variable negative curvature}
+
+Let $Y$ be a Hadamard manifold of dimension $n=d+1\ge3$ with negative sectional curvature and geodesic flow $\psi_t$ on its unit tangent bundle $SY$. Let $L\subset SY$ be a smooth Legendrian sphere, for example the inward unit normals of a closed convex hypersurface or a unit sphere $S_yY$. For $v\in L$ and $w\in T_vL$, let $J_w$ be the Jacobi field along the geodesic of $v$ with initial data $w$, and put
+\[
+  B_tw=J_w(t),\qquad C_tw=J_w'(t).
+\]
+In parallel frames these are linear maps from $T_vL$ to $v^\perp$, and $B_t^*C_t$ is symmetric. A number $\tau$ is a \emph{focal time} of $v$ if $\ker B_\tau\ne0$, with $\dim\ker B_\tau$ as multiplicity. The symmetric form $Q_t=B_t^*C_t$ satisfies $Q_t'=C_t^*C_t+B_t^*(-R(\cdot,\dot\gamma)\dot\gamma)B_t>0$. On any subspace $P\subset T_vL$, the restriction $Q_t|_P$ can be degenerate for at most $\dim P$ values of $t$, counted with multiplicity. Taking $P=T_vL$ shows that $v$ has at most $d$ focal times; taking $P=\sum_\tau\ker B_\tau$ shows that this sum is direct. Assume that every $v\in L$ has $d$ focal times $\tau_1\le\cdots\le\tau_d$. Then $T_vL=\bigoplus_\tau\ker B_\tau$, and $C_\tau$ is injective on $\ker B_\tau$. Let $\gamma$ be the inner product on $T_vL$ for which the spaces $\ker B_\tau$ are mutually orthogonal and
+\[
+  \gamma(w,w)=|C_\tau w|^2\qquad(w\in\ker B_\tau).
+\]
+Let $\nu$ be the volume density of $\gamma$ on $L$. When the focal times are simple and $w_i\in\ker B_{\tau_i}$ with dual basis $w^i$,
+\[
+  \nu=\prod_{i=1}^d|C_{\tau_i}w_i|\;|w^1\wedge\cdots\wedge w^d|.
+\]
+The density $\nu$ is invariant under replacing $L$ by $\psi_tL$, and on $S_yY$ it equals the round measure $\sigma$ of total mass $|S^d|$. The inverse of $\gamma$ is the symmetric form $Z$ of \cite[Theorems~174 and~175]{GoelGaps}, shown there to be smooth across collisions of focal times for fibres of a conjugacy; the local residue argument using $Q_t^{-1}$ applies verbatim to every $L$ with $d$ focal times, though below we only use that $\nu$ is bounded and measurable.
+
+\begin{quote}
+\textbf{Front inequality for $Y$.} Let $S\subset Y$ be a closed smooth hypersurface bounding a compact strictly convex set $\Omega$. Suppose that all inward unit normals of $S$ have $d$ focal times and that their geodesics stay in the interior of $\Omega$ up to the last focal time. Then the set $L$ of inward unit normals satisfies
+\begin{equation}\label{eq:front}
+  \int_L\nu\le|S^d|. \tag{F}
+\end{equation}
+\end{quote}
+
+In flat space \eqref{eq:front} is an equality: $C_t$ is independent of $t$, the kernels are orthogonal for $C_0^*C_0$, and $\nu$ is the pullback of round measure under the Gauss map. For $n=3$, \eqref{eq:front} holds for every negatively curved Hadamard manifold $Y$: since $\det C_t>0$ between the focal times, the signed minimum in D'Ambrosio \cite[Proposition~6.1]{D} coincides with the absolute value in \eqref{eq:sec1-det} of Section~\ref{sec:implication}. In dimension two, \eqref{eq:front} also makes sense: along a normal geodesic with Jacobi field $J$ and focal time $\tau$, the density is the curvature of $S$ minus $\int_0^\tau |R|J\,dt$ (with $R$ the Gauss curvature), and since the normals up to their focal points cover $\Omega$, \eqref{eq:front} follows from Gauss--Bonnet. For $n\ge4$, Part~I establishes the following results:
+
+\begin{itemize}[leftmargin=1.5em]
+\item \textbf{Implication for marked lengths (Theorem~\ref{implication}):} If \eqref{eq:front} holds for the universal cover of a closed negatively curved manifold $N$, then every closed negatively curved manifold with the same marked length spectrum is isometric to $N$ by an isometry inducing the marking.
+\item \textbf{Sharp hyperbolic bound (Theorem~\ref{hyperbolic}):} Inequality~\eqref{eq:front} holds in hyperbolic space $\mathbb H^n$ for every $n\ge4$, as a consequence of a stronger inequality of Blaschke--Santal\'o type for the product of the forward and backward visual volumes. For a closed connected smooth hypersurface $S\subset\mathbb H^n$ with all principal curvatures $\kappa_i>1$,
+\[
+  \int_S\prod_{i=1}^d(\kappa_i-1)\,dA\cdot\int_S\prod_{i=1}^d(\kappa_i+1)\,dA\le|S^d|^2,
+  \qquad
+  \int_S\prod_{i=1}^d(\kappa_i^2-1)^{1/2}\,dA\le|S^d|,
+\]
+with equality in either inequality if and only if $S$ is a geodesic sphere.
+\item \textbf{Second-order local maximum (Theorem~\ref{separatetimes}):} In every negatively curved metric, the unit sphere $S_yY$ is a strict local maximum of $\int_L\nu$ to second order among small Legendrian perturbations, modulo translations of $y$ and constant time shifts.
+\item \textbf{First variation at flat space (Theorems~\ref{filling} and~\ref{firstorder}):} We derive an exact formula for the first variation of $\int_L\nu$ at flat space for fronts of any size. It proves \eqref{eq:front} to first order whenever the negative of the linearized curvature tensor is a sum (or integral or smooth limit) of Kulkarni--Nomizu products $D^2H_1\circ D^2H_2$ of Hessians of smooth convex functions, and for $n\ge4$ under pointwise curvature pinching $0\le k(y)\le\kappa_y\le C_n k(y)$ on all planes at $y$ (where $\kappa_y$ is the negative of the linearized sectional curvature, $C_n=n/(n-2)$ for even $n$, $C_n=(n^2-1)/(n^2-2n-1)$ for odd $n$, and in particular $C_4=2$).
+\item \textbf{Counterexamples in variable curvature (Theorem~\ref{fails}):} \emph{For every $n\ge4$ there exist closed negatively curved manifolds $N$ of dimension $n$ for whose universal cover \eqref{eq:front} fails.} As shown in the concluding paragraphs of Section~\ref{sec:fails}, in dimension four \eqref{eq:front} fails even for fronts symmetric under velocity reversal (as the fibres of a conjugacy are), and even for manifolds $N$ already known to satisfy marked length rigidity.
+\end{itemize}
+
+\subsection*{Part II: S-curvature and Busemann volume at constant geodesic flow}
+
+Section~\ref{sec:finsler} is mathematically independent of Part~I and speaks directly to Finsler and contact geometry. Let $M$ be a closed connected manifold of dimension $n\ge2$ equipped with a smooth Finsler metric $F$ with strongly convex unit balls $B_x\subset T_xM$ and polar bodies $B_x^\circ\subset T_x^*M$. Its Busemann and Holmes--Thompson volumes are
+\[
+  \mathcal B(F)=\int_M\frac{\omega_n}{|B_x|}\,dx,\qquad
+  \mathcal H(F)=\int_M\frac{|B_x^\circ|}{\omega_n}\,dx,
+\]
+where $\omega_n$ is the Euclidean unit ball volume. Under any smooth deformation $F_s$ keeping the geodesic flow constant up to strict contact diffeomorphism $\theta_s^*\alpha_{F_s}=\alpha_F$ with generator $u=\alpha_F(\dot\theta_0)$, we prove:
+\begin{itemize}[leftmargin=1.5em]
+\item \textbf{First variation (Theorem~\ref{first}):} $\mathcal H(F_s)$ is constant and $\frac{d}{ds}\big|_{s=0}\mathcal B(F_s)=-2n\int_V u\,S\,e^{-2\tau}\,d\mu$, where $\tau$ is the distortion and $S$ is Shen's S-curvature \cite{Sh1}. Thus the critical points of $\mathcal B$ at fixed geodesic flow are precisely the metrics with $S=0$.
+\item \textbf{Rigidity with a dense orbit (Corollary~\ref{transitive}):} If the geodesic flow of $F$ has a dense orbit, then $F$ is critical if and only if it is Riemannian, constant S-curvature implies Riemannian without further hypotheses, and every Riemannian metric is an absolute minimum of $\mathcal B$ among reversible Finsler metrics with strict-contact-conjugate geodesic flow.
+\item \textbf{Second variation and Anosov volume comparison (Theorem~\ref{second} and Corollary~\ref{lengths}):} At a Riemannian metric the second variation of $\mathcal B$ involves only the spherical harmonics of $Xu$ and no curvature, is nonnegative on reversible deformations, and in negative sectional curvature vanishes only for first-order diffeomorphism deformations. Together with D'Ambrosio's $C^1$ contact-conjugacy theorem \cite[Theorem~1.2]{D}, if a smooth reversible Finsler metric $F$ on a closed manifold $M$ and a smooth Riemannian metric $g$ on a closed manifold $N$ both have Anosov geodesic flow and their flows are conjugate by a time-preserving homeomorphism, then $\mathcal B(M,F)\ge\operatorname{vol}(N,g)$, with equality if and only if $F$ is Riemannian.
+\end{itemize}
+
+\subsection*{Relation to earlier work and companion papers}
+
+In Part~I, the hyperbolic inequality of Theorem~\ref{hyperbolic} is a direct translation of the conformal Schouten-tensor extremality theorem of Guan, Viaclovsky, and Wang \cite[Proposition~3]{GVW}: the translation to convex fronts in $\mathbb H^n$ is new, while the underlying conformal analysis is theirs. The eigenvalues of the horospherical Schouten tensor are due to Espinar, G\'alvez, and Mira \cite[(5.12)]{EGM}; the Blaschke--Santal\'o inequalities of Hu and Li \cite{HL} for hypersurfaces in $\mathbb H^n$ and their duals in de Sitter space concern a different product. We did not find the visual volume product inequality of Theorem~\ref{hyperbolic} in the literature.
+
+For the connection to marked length spectra, D'Ambrosio \cite[\S8]{D} already observed that an upper bound on the mean of a product of focal speed factors would settle the Burns--Katok conjecture in every dimension (see also \cite[Section~3, after Theorem~3]{GoelNear}), and proved the three-dimensional bound in \cite[Proposition~6.1]{D}. The speed product defining $\nu$, its smooth inverse matrix $Z$, and the comparison with $|\det C_t|$ appeared for conjugacy fibres in \cite[Lemma~5]{GoelNear} and \cite[Theorems~174 and~175]{GoelGaps}; new in Theorem~\ref{implication} is the intrinsic formulation for a single convex front. For conjugacy fibres $L=h(S_xX)$ some cases of \eqref{eq:front} in variable curvature are already known from our companion paper \cite{GoelNear}: for fibres of small projected diameter when the curvature lies in $[-\kappa,-1]$ with $\kappa\le1+2\sqrt2$ (from (10) in the proof of \cite[Theorem~13]{GoelNear} together with \cite[Lemma~5]{GoelNear} and \eqref{eq:sec1-det} of Section~\ref{sec:implication}), for fibres where equal-sign slope products are small (proof of \cite[Theorem~11]{GoelNear}), in dimension four when $B_0$ is everywhere singular on the fibre (proof of \cite[Theorem~7]{GoelNear}), and in dimension four for curvature in $[-2,-1]$ when $B_0^*C_0$ is nowhere definite (proof of \cite[Theorem~12]{GoelNear}). For curvature close to $-1$, Wu and Peng \cite[Theorem~A, (14)]{WPI} prove rigidity via a weaker logarithmic inequality for one fibre at a time, and for small fibres with curvature in $[-b^2,-1]$ their \cite[Theorem~B, (20)]{WPI} implies \eqref{eq:front} when $b^2\le3/2$; our Theorem~\ref{separatetimes} also builds directly on their angular identity \cite[(21)]{WPI}. Wu and Peng likewise gave the first warnings that analogous signs can fail on isolated Legendrian spheres in variable curvature already in dimension three (\cite[\S9]{WPB} for the mean of $\log|\det C_0|$ minus half a curvature energy, and \cite[Proposition~8.1]{WPSmooth} for the mean of $\log|\det C_0|$ on a fibre of a local contact map); in dimension three \eqref{eq:front} holds, so those examples concern other densities and do not contain Theorem~\ref{fails}, though they point to the same phenomenon. For locally symmetric targets, marked length rigidity is known by Hamenst\"adt \cite{Ha} and Besson, Courtois, and Gallot \cite{BCG}; Theorem~\ref{hyperbolic} yields a one-fibre-at-a-time proof in constant negative curvature. By Theorem~\ref{fails}, however, \eqref{eq:front} and its local corrections cannot prove the Burns--Katok conjecture in general, even though it is not a counterexample to the conjecture (in dimension four, the counterexample targets can even be chosen to satisfy marked length rigidity by \cite[Theorem~35.1]{GoelAnosov}) and does not exclude other one-fibre arguments or averages over base points.
+
+In Part~II, Corollary~\ref{transitive}(b) shortens and sharpens results of Shen \cite{Sh2} (who assumed negative flag curvature) and of Garc\'ia, Barbosa Gomes, and Ruggiero \cite[Theorem~B]{GBR} (who assumed no conjugate points, a transitive geodesic flow, continuous Green bundles, and a hyperbolic closed geodesic), and also contains their Theorem~C; our proof requires only a dense orbit, whereas their Theorem~A covers real analytic Finsler manifolds without assuming a dense orbit and is not contained here. The contact deformations preserving the geodesic flow are classical (see D'Ambrosio \cite[\S13]{DAgeneric} and Cossarini and Sabourau \cite[\S14]{CS}); in dimension two, Corollary~\ref{lengths} is contained in Cossarini and Sabourau \cite[Theorem~1.2]{CS} combined with Dur\'an's inequality \cite{Du}, with equality only for Riemannian metrics. In contact geometry, \'Alvarez Paiva and Balacheff \cite{APB} characterize Zoll metrics as critical points of systolic volume when the contact form varies; here the contact form is fixed up to diffeomorphism and the fibration over $M$ varies.
+
+Equation tags are local to each section.
+
+\section{Idea of the proof}\label{sec:idea}
+
+\paragraph{Part I: Hyperbolic visual volume product, gradient filling, and free stretching of orbits.}
+To deduce Theorem~\ref{implication} from \eqref{eq:front}, each fibre $L=h(S_xX)$ of the smooth reversal-commuting contact conjugacy is flowed backward into the inward normals of a convex hypersurface; Fischer's block-matrix inequality bounds the product $\prod_i D_i^{-1/2}\sigma$ of reciprocal square-root focal speeds from above by $\nu$, so \eqref{eq:front} bounds the Liouville mean of $\prod_i D_i^{-1/2}$ above by $1$, forcing marked isometry against the lower bound of \cite[Theorem~2]{GoelNear}.
+
+In hyperbolic space $\mathbb H^n$ ($n\ge4$, Section~\ref{sec:hyperbolic}), the forward endpoint map $v\mapsto v_+\in\partial\mathbb H^n$ carries the round visual metrics $g_{p(v)}$ along a convex front $L$ to a single conformal horospherical metric $g$ on $S^d$ whose Schouten tensor $A_g$ has eigenvalues $\frac12 e^{2\tau_i}>0$ (by \cite[(5.12)]{EGM}). Consequently $\nu=2^{d/2}\sigma_d(A_g)^{1/2}\,d\mathrm{vol}_g$, while the forward and backward visual volumes are $\operatorname{vol}(g)$ and $2^d\int\sigma_d(A_g)\,d\mathrm{vol}_g$. We call their product the \emph{visual volume product}. Cauchy--Schwarz bounds $(\int_L\nu)^2$ by the visual volume product, and the theorem of Guan, Viaclovsky, and Wang \cite[Proposition~3]{GVW} together with Viaclovsky's classification \cite{V2} maximizes $\operatorname{vol}(g)\int\sigma_d(A_g)\,d\mathrm{vol}_g$ uniquely at conformal round metrics, corresponding to flowed point spheres $\psi_t(S_y\mathbb H^n)$ (in particular geodesic spheres for hypersurfaces).
+
+Near a single point in any negatively curved manifold (Section~\ref{sec:small}), the focal times are $O(\epsilon)$ and the angular identity of Wu and Peng \cite[(21)]{WPI} converts the second variation of $\int_{L_\epsilon}\nu$ into a negative-definite sum over spherical harmonics of degree $\ell\ge2$. For fronts of arbitrary size near flat space (Section~\ref{sec:flat}), integrating the closed $n$-form built from the linearized curvature two-forms (closed by the second Bianchi identity) over the union of a gradient graph $y=\nabla u(x)$ on the unit ball $B$ and the exterior normal rays expresses the first variation $\dot I$ as a bulk quadratic integral $\int_B q_{\nabla u}(D^2u)\,dx$ in the linearized curvature minus a manifestly nonnegative boundary integral whenever the linearized sectional curvature is nonpositive. Choosing $u$ to solve the nonlinear elliptic equation $\operatorname{tr}(D^2H_1(\nabla u)D^2u)=0$ (when the negative of the linearized curvature tensor is $D^2H_1\circ D^2H_2$) or to be harmonic (under the pointwise pinching bound $C_n$ of Theorem~\ref{firstorder}) forces $q_{\nabla u}(D^2u)\le0$ everywhere.
+
+To construct the counterexamples in dimensions $n\ge4$ (Section~\ref{sec:fails}), we introduce a circle-symmetric metric perturbation that we call \emph{free stretching of orbits}. For an $S^1$-invariant front (with Killing field $V(y)=Jy$ and dual one-form $\eta$), stretching the orbits by adding $\varphi\,\eta\otimes\eta$ leaves the orthogonal geodesics, Jacobi fields, and front integral $\int_L\nu$ identically unchanged, yet makes the sectional curvature strongly negative on almost all planes. This opens room to add a small connection cross-term $\pm(\eta\otimes\zeta+\zeta\otimes\eta)$ of either sign without losing negative curvature. The resulting linear functional $E(f,\zeta)$ vanishes identically in dimension three, but in dimension four an explicit Hopf-map computation for $f=(|z_1|^2-|z_2|^2)(1+2\alpha\operatorname{Re}z_1\bar z_2)$ yields $\partial_\alpha E(f,\zeta)|_{\alpha=0}=-256\pi^2/9\ne0$. Cutting off and grafting the ball into a closed hyperbolic manifold of large injectivity radius produces closed negatively curved counterexamples in every dimension $n\ge4$, and a fold localization with $J(z_1,z_2)=(iz_1,2iz_2)$ yields reversal-symmetric counterexamples in dimension four.
+
+\paragraph{Part II: Volume gradient at constant geodesic flow.}
+Along a contact deformation $\theta_s^*\alpha_{F_s}=\alpha_F$ with generator $u=\alpha_F(\dot\theta_0)$ (Section~\ref{sec:finsler}), the Lie derivative $L_{\dot\theta_0}\alpha_F=(Xu)\alpha_F$ yields $\partial_s|_{s=0}\log F_s=-Xu$. Expressing the cone probability measure on $\partial B_x$ in terms of the flow-invariant contact measure $\mu$ introduces the exact Jacobian factor $e^{-2\tau}$, so a single integration by parts along the geodesic flow $X$ gives $\frac{d}{ds}\mathcal B(F_s)=-2n\int_V u\,S\,e^{-2\tau}\,d\mu$. When the flow has a dense orbit, $S=X\tau=0$ forces the distortion $\tau$ to be constant, whence $F$ is Riemannian by Deicke's theorem, while the Blaschke--Santal\'o inequality (Dur\'an's theorem) makes Riemannian metrics absolute minima among reversible metrics with the same contact volume.
+
+\part*{Part I: Convex Fronts in Hyperbolic Space and Variable Negative Curvature}
+
+\section{The front inequality implies rigidity}\label{sec:implication}
+
+\begin{theorem}\label{implication}
+Let $N$ be a closed connected Riemannian manifold of negative sectional curvature and dimension $n\ge3$ such that \eqref{eq:front} holds for its universal cover $Y$. Let $M$ be a closed connected Riemannian manifold of negative sectional curvature and dimension $n$, and let an isomorphism of fundamental groups preserve the lengths of all closed geodesics. Then it is induced by an isometry, up to conjugacy.
+\end{theorem}
+
+\begin{proof}
+Let $X$ be the universal cover of $M$ and $h:SX\to SY$ the equivariant lift of the time conjugacy given by the marking. It is a contact diffeomorphism \cite[\S5]{D}, and smooth by \cite[Theorem~1.1]{WPSmooth}. After a shift by a constant time, which changes neither $\nu$ nor the $D_i$ below, it commutes with reversal, see \cite[\S1.2]{WPB} and \cite[Section~3]{GoelNear}. For $x\in X$ the Legendrian sphere $L=h(S_xX)$ has $d$ focal times at every $v$ by \cite[\S5]{D}. For $t$ sufficiently negative, $\psi_tL$ is the set of inward normals of a hypersurface as in \eqref{eq:front}. This is \cite[Lemma~7.1]{D}, whose proof extends to every dimension $n\ge3$ with $\tau_d$ in place of $\tau_2$ because $S^d\times\mathbb R$ is simply connected. So \eqref{eq:front} gives $\int_L\nu\le|S^d|$.
+
+Let $\tau_i(v)$ be the focal times of $h(v)$ for $v\in S_xX$, and $D_i$ the derivative of $s+\tau_i(\phi_sv)$ at $s=0$, where $\phi_s$ is the geodesic flow of $X$. It exists for almost every $v$ \cite[Lemma~5.2]{D}. By \cite[Lemma~6]{GoelNear} we have $|C_\tau w|=D_i^{-1/2}|w|$ for $\tau=\tau_i(v)$ and $w\in\ker B_\tau$, where $L$ is parametrized by $S_xX$ and $|w|$ is the round length. So $\gamma$ is $D_i^{-1}$ times the round inner product on each of these kernels. By Fischer's inequality for block matrices, the volume density of the inner product that is round on each kernel and makes the kernels orthogonal is at least $\sigma$. Therefore
+\[
+  \prod_{i=1}^dD_i^{-1/2}\,\sigma\le\nu.
+\]
+Integrate over $S_xX$ and then over $M$. The mean of $\prod_iD_i^{-1/2}$ for Liouville probability on $SM$ is at most one. By \cite[Theorem~2]{GoelNear} it is at least one, and equality forces an isometry inducing the marking.
+\end{proof}
+
+For every real $t$ we also have
+\begin{equation}\label{eq:sec1-det}
+  \nu\le|\det C_t|\,\sigma \tag{1}
+\end{equation}
+if $L$ is parametrized by a round sphere with area $\sigma$. This is \cite[Lemma~5]{GoelNear}, since $|\det W|^{-1}\sigma$ there is $|w^1\wedge\cdots\wedge w^d|$ for a basis of unit vectors that is orthonormal in each kernel. The lemma is stated for conjugacies, but its proof is made at one $v$ and uses only an upper bound for the curvature along the segment between $t$ and the focal times.
+
+\section{Hyperbolic space}\label{sec:hyperbolic}
+
+\begin{theorem}\label{hyperbolic}
+Let $n=d+1\ge4$ and let $L$ be a smooth Legendrian sphere in the unit bundle of $\mathbb H^n$, all of whose vectors have $d$ focal times. Parametrize $L$ by a round unit sphere $S^d$ with area measure $\sigma$, and take determinants of $C_0\pm B_0:T_vS^d\to v^\perp$ with respect to orthonormal bases of the round metric and $v^\perp$ (the resulting density $|\det(C_0\pm B_0)|\,d\sigma$ is independent of the parametrization). Then
+\begin{equation}\label{eq:hyp-prod}
+  \Big(\int_L\nu\Big)^2\ \le\
+  \int_{S^d}|\det(C_0+B_0)|\,d\sigma\,
+  \int_{S^d}|\det(C_0-B_0)|\,d\sigma
+  \ \le\ |S^d|^2. \tag{1}
+\end{equation}
+If $\int_L\nu=|S^d|$ or the second inequality is an equality, then $L=\psi_t(S_y\mathbb H^n)$ for some $t\in\mathbb R$ and $y\in\mathbb H^n$.
+\end{theorem}
+
+\paragraph{In terms of the hypersurface.}
+Let $S$ be a closed connected hypersurface in $\mathbb H^n$ with inward unit normals $L$ and principal curvatures $\kappa_i$. At a principal direction the normal Jacobi field is $(\cosh t-\kappa_i\sinh t)$ times a parallel field. So all focal times exist and are positive exactly if all $\kappa_i>1$, and then $\tau_i=\operatorname{artanh}(1/\kappa_i)$. With the area $dA$ of $S$ we have $|\det(C_0\pm B_0)|\,\sigma=\prod_i(\kappa_i\mp1)\,dA$ and $\nu=\prod_i(\kappa_i^2-1)^{1/2}dA$. This gives the two formulas in the introduction.
+
+The integrals in the middle of \eqref{eq:hyp-prod} are the volumes of the visual metrics that $L$ induces at its forward and at its backward endpoints. They are the limits of $2^de^{-dt}\int|\det C_{\pm t}|\,d\sigma$ as $t\to\infty$.
+
+\paragraph{The focal times.}
+In curvature $-1$ we have $C_t\pm B_t=e^{\pm t}E_\pm$ with $E_\pm=C_0\pm B_0$. A vector $w\ne0$ is in $\ker B_\tau$ if and only if $E_-w=e^{2\tau}E_+w$, and then $C_\tau w=e^{\tau}E_+w\ne0$. The matrix $E_+^*E_-$ is symmetric. So kernels for different focal times are orthogonal for $E_+^*E_+$. Since they span $T_vL$, the map $E_+$ is invertible, and
+\begin{equation}\label{eq:hyp-nu}
+  \nu=e^{\tau_1+\cdots+\tau_d}\,|\det E_+|\,\sigma. \tag{2}
+\end{equation}
+
+\paragraph{The horospherical metric.}
+Let $v_+\in\partial\mathbb H^n$ be the forward endpoint of $v\in L$ and $p(v)$ its foot. Let $g_p$ be the visual metric at $p$, that is, the round metric of $S_p\mathbb H^n$ carried to $\partial\mathbb H^n$. The derivative of $v\mapsto v_+$ kills the Jacobi fields that decay forward, which are those with $E_+w=0$, and it is an isometry from $S_p\mathbb H^n$ to $g_p$. So the image of $w$ has length $|E_+w|$ in $g_{p(v)}$. Hence $v\mapsto v_+$ is a local diffeomorphism from a sphere to the sphere $\partial\mathbb H^n$, and a diffeomorphism since $d\ge2$. So there is one metric $g$ on $\partial\mathbb H^n$, conformal to the visual metrics, that agrees at $v_+$ with $g_{p(v)}$. This is the horospherical metric of the front. Espinar, G\'alvez, and Mira \cite[(5.12)]{EGM} computed the eigenvalues of its Schouten tensor for regular hypersurfaces,
+\[
+  A_g=\frac1{d-2}\Big(\operatorname{Ric}_g-\frac{R_g}{2(d-1)}g\Big).
+\]
+In our notation their result is
+\begin{equation}\label{eq:hyp-schouten}
+  A_g(dv_+w,dv_+w')=\tfrac12\langle E_+w,E_-w'\rangle. \tag{3}
+\end{equation}
+For completeness we derive it. Fix $v$ and write $p=p(v)$, $g=e^{2u}g_p$. The metric $g_p$ has curvature one, so $A_{g_p}=\frac12g_p$. Let $\beta_\xi(q)$ be the function with $g_q=e^{2\beta_\xi(q)}g_p$ at $\xi$. It is a Busemann function, $\beta_\xi(p)=0$, and its gradient at a point $q$ is the unit vector from $q$ toward $\xi$. For $v'\in L$ we have $u(v'_+)=\beta_{v'_+}(p(v'))$. The motion of the foot $p(v')$ is orthogonal to $v'$, so the derivative of $u$ at $v'_+$ is the derivative of $\xi\mapsto\beta_\xi(q)$ at fixed $q=p(v')$. At $v'=v$ it vanishes, because $\beta_\xi(p)=0$ for all $\xi$. Differentiate once more at $v$. Only the variation of $q$ contributes, and the derivative in $\xi$ of the gradient of $\beta_\xi$ at $p$ is the identification of $T_\xi\partial\mathbb H^n$ with a subspace of $T_p\mathbb H^n$. This gives $\nabla^2u(dv_+w,dv_+w')=\langle B_0w,E_+w'\rangle$. With
+\[
+  A_{e^{2u}g_p}=A_{g_p}-\nabla^2u+du\otimes du-\tfrac12|du|^2g_p
+\]
+we get $A_g(dv_+w,dv_+w')=\frac12\langle(E_+-2B_0)w,E_+w'\rangle$, which is \eqref{eq:hyp-schouten}.
+
+By \eqref{eq:hyp-schouten} the eigenvalues of $A_g$ with respect to $g$ are $\frac12e^{2\tau_i}$. So $A_g$ is positive definite. Let $\sigma_d(A_g)$ be their product. Then $|\det E_+|\sigma$ is the volume of $g$, and
+\begin{equation}\label{eq:hyp-sigmad}
+  \nu=2^{d/2}\sigma_d(A_g)^{1/2}\,d\mathrm{vol}_g,\qquad
+  |\det E_-|\,\sigma=2^d\sigma_d(A_g)\,d\mathrm{vol}_g. \tag{4}
+\end{equation}
+
+\paragraph{Proof of Theorem~\ref{hyperbolic}.}
+The first inequality in \eqref{eq:hyp-prod} is Cauchy--Schwarz with \eqref{eq:hyp-sigmad}. For the second, let $\mathcal C$ be the set of metrics on $S^d$, $d\ge3$, that are conformal to the round metric and have positive definite Schouten tensor. By Guan, Viaclovsky, and Wang \cite[Proposition~3]{GVW} (in the arXiv version of \cite{GVW}, displays (10) and (11) mix the indices $k$ and $m$, while the proof establishes extremality for $F_m$ with $m>n/2$; here we take $k=m=n=d$ in their notation) the functional
+\[
+  g\mapsto\operatorname{vol}(g)\int\sigma_d(A_g)\,d\mathrm{vol}_g
+\]
+attains its supremum on $\mathcal C$, and every metric in $\mathcal C$ with constant $\sigma_d(A_g)$ is a maximum. Conversely, $\mathcal C$ is open in the conformal class, so a maximum is a critical point, and the first variation for $\partial_tg=2fg$, which is $d\,(\int f\int\sigma_d-\operatorname{vol}(g)\int f\sigma_d)$, shows that $\sigma_d(A_g)$ is constant. These metrics are the pullbacks of multiples of the round metric by conformal maps \cite{V2}. The value at the round metric is $2^{-d}|S^d|^2$. With \eqref{eq:hyp-sigmad} this proves \eqref{eq:hyp-prod}. In the case of equality $g=e^{2t}g_y$ for some $t$ and $y\in\mathbb H^n$, and $L=\psi_t(S_y\mathbb H^n)$ since $L$ is determined by $g$ and its first derivatives. If $\int_L\nu=|S^d|$, then the second inequality in \eqref{eq:hyp-prod} is an equality.
+\qed
+
+\paragraph{A monotone motion of the front.}
+The proof in \cite{GVW} uses the conformal flow $\partial_tg=-(\log\sigma_d(A_g)-c(t))g$ of Guan and Wang \cite{GW}. By \eqref{eq:hyp-schouten} it moves the front along its normals with speed minus the sum of the focal times, up to a time shift that is constant on the front. We note that $\int_L\nu$ increases as well. If $\partial_tg=2fg$, then $\partial_tA_g=-\nabla^2f$, and with $\mathcal T=\sigma_d(A_g)A_g^{-1}$,
+\[
+  \frac{d}{dt}\int\sigma_d^{1/2}\,d\mathrm{vol}_g
+    =-\tfrac12\int\sigma_d^{-1/2}\langle\mathcal T,\nabla^2f\rangle\,d\mathrm{vol}_g
+    =\tfrac12\int\mathcal T(\nabla\sigma_d^{-1/2},\nabla f)\,d\mathrm{vol}_g,
+\]
+because the Newton tensor $\mathcal T$ of a locally conformally flat metric has zero divergence \cite{V1}. For $f=-\frac12\log\sigma_d(A_g)$ this is $\frac12\int\sigma_d^{1/2}A_g^{-1}(\nabla f,\nabla f)\,d\mathrm{vol}_g\ge0$.
+
+\section{Small perturbations of a point}\label{sec:small}
+
+Let the metric of $Y$ be smooth with negative sectional curvature near $o\in Y$, and use normal coordinates at $o$. For a smooth function $f$ on the unit sphere $S^d$ of $T_oY$ let $F(x)=|x|f(x/|x|)$, let $H_v=D^2F(v)$, which is $\nabla^2f+fI$ on $v^\perp$, and $Y_f=\nabla F(v)=f(v)v+\nabla f(v)$. For small $\epsilon$ let $L_\epsilon$ be the set of the unit vectors $i_\epsilon(v)$ with foot $\epsilon Y_f(v)$ that are dual to the covectors $v$, up to a positive factor. It is Legendrian since $H_vv=0$. If $f$ is odd it is invariant under reversal.
+
+\begin{theorem}\label{separatetimes}
+Let $n=d+1\ge3$, assume $Y$ has negative sectional curvature at $o$, let $K_v=-R(\cdot,v)v$ at $o$ (the positive definite Jacobi operator with $\langle K_v w,w\rangle=-\sec(v,w)$ for unit $w\perp v$), and let $\lambda_\ell=\ell(\ell+d-1)$. Write $f=\sum f_\ell$ in spherical harmonics. For small $\epsilon>0$ every vector of $L_\epsilon$ has $d$ focal times, and
+\begin{equation}\label{eq:small-exp}
+  \int_{L_\epsilon}\nu=|S^d|-\frac{\epsilon^2}2
+    \sum_{\ell\ge1}(\lambda_\ell-d)
+      \int_{S^d}\langle K_v\nabla f_\ell,\nabla f_\ell\rangle\,d\sigma
+                                           +O(\epsilon^3). \tag{1}
+\end{equation}
+The sum is positive unless $f$ has degree at most one.
+\end{theorem}
+
+Functions $f$ of degree at most one move the point $o$ and shift the time, and give no change to second order. The remainder is uniform for $f$ in a bounded set of $C^k(S^d)$ for some $k$. So \eqref{eq:small-exp} also covers generating functions $\epsilon f+O(\epsilon^2)$ that depend smoothly on $\epsilon$. The mean of $\langle K_v\nabla f_\ell,\nabla f_\ell\rangle$ is positive for $\ell\ge1$ and $f_\ell\ne0$ since the sectional curvature is negative, and $\lambda_\ell>d$ for $\ell\ge2$.
+
+\begin{proof}
+Parametrize $L_\epsilon$ by $v$. As in \cite[(18)]{WPSmooth}, $B_t=\epsilon H_v+tI+O(\epsilon^3)$ and $C_t=C_0+K_v(\epsilon tH_v+\frac12t^2I)+O(\epsilon^3)$ for $|t|\le c\,\epsilon$, with $C_0=I+O(\epsilon^2)$. The symmetric matrix $Q_t=B_t^*C_t$ has derivative $C_t^*C_t+B_t^*(-R(\cdot,\dot\gamma)\dot\gamma)B_t=I+O(\epsilon^2)$ there, and $\ker Q_t=\ker B_t$. For $c>1+\max\|H_v\|$ it is negative at $-c\epsilon$ and positive at $c\epsilon$. So there are $d$ focal times, and $|\tau_i|\le c\epsilon$. Let $w_i\in\ker B_{\tau_i}$ be unit vectors, orthonormal within each kernel. If $\tau_i\ne\tau_j$, then
+\[
+  0=\langle(Q_{\tau_i}-Q_{\tau_j})w_i,w_j\rangle
+    =(\tau_i-\tau_j)\big(\langle w_i,w_j\rangle+O(\epsilon^2)\big).
+\]
+So the $w_i$ are orthonormal up to $O(\epsilon^2)$, with $|w_i|=1$, and $|w^1\wedge\cdots\wedge w^d|=1+O(\epsilon^4)$. In a kernel of higher dimension the $C_\tau w_i$ are orthonormal up to $O(\epsilon^2)$ as well, so $\prod|C_{\tau_i}w_i|$ gives the volume of $\gamma$ there up to a factor $1+O(\epsilon^4)$. Since $\epsilon H_vw_i=-\tau_iw_i+O(\epsilon^3)$, we have $C_{\tau_i}w_i=C_0w_i-\frac12\tau_i^2K_vw_i+O(\epsilon^3)$ and
+\[
+  |C_{\tau_i}w_i|=\langle C_0w_i,w_i\rangle
+      -\tfrac12\epsilon^2\langle K_vH_vw_i,H_vw_i\rangle+O(\epsilon^3).
+\]
+Sum over $i$. With the density $\nu=\nu(v)\sigma$ this gives, uniformly in $v$,
+\[
+  \log\nu(v)=\log|\det C_0|
+       -\tfrac12\epsilon^2\operatorname{tr}(H_vK_vH_v)+O(\epsilon^3).
+\]
+
+Next we compute the mean of $\log|\det C_0|$. Use the frame that is parallel along the geodesics from $o$. In this frame the unit vector $i_\epsilon(v)$ is $v+\epsilon^2z(v)+O(\epsilon^3)$ with $z$ tangent to the sphere, and the connection form at $\epsilon Y_f$ in the direction $\epsilon a$ is $\frac12\epsilon^2R(Y_f,a)+O(\epsilon^3)$. So $C_0e=e+\epsilon^2\nabla_ez+\frac12\epsilon^2R(Y_f,H_ve)v+O(\epsilon^3)$ on $v^\perp$. The divergence of $z$ has mean zero, hence
+\begin{equation}\label{eq:small-det}
+  \int\log|\det C_0|\,d\sigma=\frac{\epsilon^2}2\int M\,d\sigma
+       +O(\epsilon^3),\qquad
+        M(v)=\sum_i\langle R(Y_f,H_ve_i)v,e_i\rangle. \tag{2}
+\end{equation}
+The angular identity of Wu and Peng \cite[(21)]{WPI} is
+\[
+  \int\big(\operatorname{tr}(H_vK_vH_v)-M(v)\big)\,d\sigma
+    =\sum_\ell(\lambda_\ell-d)
+         \int\langle K_v\nabla f_\ell,\nabla f_\ell\rangle\,d\sigma.
+\]
+It is stated there for odd $f$. The proof writes both sides with the rotation fields of $S^d$, which commute with the Laplacian, and does not use that $f$ is odd. Now \eqref{eq:small-exp} follows, since $\nu(v)-1=\log\nu(v)+O(\epsilon^4)$.
+\end{proof}
+
+\section{The first variation at flat space}\label{sec:flat}
+
+Let $n=d+1\ge3$. Take metrics $g_\epsilon=|dy|^2+\epsilon h+O(\epsilon^2)$ on a large ball in $\mathbb R^n$. For orthonormal $a,b$ let $\kappa(a,b)$ be the negative of the linearized sectional curvature,
+\begin{equation}\label{eq:flat-kappa}
+  \kappa(a,b)=\kappa_h(a,b)=\tfrac12\big(\partial_a^2h(b,b)+\partial_b^2h(a,a)
+                 -2\partial_a\partial_bh(a,b)\big), \tag{1}
+\end{equation}
+and let $S_{ijkl}$ be the negative of the linearized curvature tensor, with $S_{ijij}=\kappa(e_i,e_j)$. For symmetric $M$ with eigenframe $e_i$ and eigenvalues $\lambda_i$ put
+\begin{equation}\label{eq:flat-q}
+  q_y(M)=\tfrac12\sum S_{ijkl}(y)M_{ki}M_{lj}
+         =\sum_{i<j}\kappa_y(e_i,e_j)\lambda_i\lambda_j. \tag{2}
+\end{equation}
+
+Let $f$ be smooth on $S^d$ and $F(x)=|x|f(x/|x|)$. The normals of the front of $f$ are the lines $y=\nabla F(v)+tv$, and $tI+D^2F(v)$ is the position block on $v^\perp$. Let $e_i$ be an orthonormal eigenframe,
+\[
+  D^2F(v)e_i=-\tau_ie_i,
+\]
+so the $\tau_i(v)$ are the focal times. Write $\kappa_i(v,t)=\kappa(v,e_i)$ at $\nabla F(v)+tv$. For $T>\max|\tau_i|$ the points $\nabla F(v)-Tv$ form a closed strictly convex hypersurface $S_T$ with the inward normals $v$. A point $y$ is inside $S_T$ if $F(w)-\langle y,w\rangle<T$ for all unit vectors $w$. There is a constant $C$ with $F(w)-\langle\nabla F(v),w\rangle\le C(1-\langle v,w\rangle)$. So $\nabla F(v)+tv$ is inside $S_T$ if $C(1-c)-tc<T$ for $-1\le c\le1$, that is, if $-T<t<T-2C$. We fix $T>2C+\max|\tau_i|$. Then $S_T$ satisfies the assumptions of \eqref{eq:front}, up to the zero curvature. Suppose that the ball on which the metrics are given contains $S_T$. Let $L_\epsilon$ be the set of inward unit normals of $S_T$ for $g_\epsilon$, and $I_\epsilon=\int_{L_\epsilon}\nu$. By compactness and strict convexity, for small $\epsilon$ all vectors in $L_\epsilon$ have $d$ focal times and $S_T$ is strictly convex and contains the geodesics up to the last focal time in its interior.
+
+\begin{theorem}\label{filling}
+The derivative $\dot I=dI_\epsilon/d\epsilon$ at $\epsilon=0$ exists and depends only on $f$ and $h$. If $h$ is continued by a smooth tensor of compact support,
+\begin{equation}\label{eq:flat-I3}
+  \dot I=\int_{S^d}\sum_{i=1}^d\int_{-\infty}^{\tau_i(v)}
+           (t-\tau_i)\,\kappa_i(v,t)\,dt\,dv. \tag{3}
+\end{equation}
+Let $u\in C^2$ on the closed unit ball $B$ of $\mathbb R^n$ with $u=f$ on $S^d$, and put $t_u(v)=\partial_ru(v)-f(v)$, where $r=|x|$ is the radial coordinate on $B$ and $dv$ denotes round area measure on $S^d$. Then
+\begin{equation}\label{eq:flat-I4}
+  \dot I=\int_Bq_{\nabla u(x)}(D^2u(x))\,dx
+    -\int_{S^d}\sum_{i=1}^d\int_{T_i(v)}
+           |t-\tau_i|\,\kappa_i(v,t)\,dt\,dv, \tag{4}
+\end{equation}
+where $T_i(v)$ is the interval between $\tau_i(v)$ and $t_u(v)$. In particular, if $\kappa\ge0$ on a ball that contains $\nabla u(B)$ and all focal points $\nabla F(v)+\tau_i(v)v$, then
+\begin{equation}\label{eq:flat-I5}
+  \dot I\le\int_Bq_{\nabla u(x)}(D^2u(x))\,dx. \tag{5}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+In flat space $I=|S^d|$ for every Legendrian sphere near $L_0$. So $\dot I$ does not depend on the choice of $L_\epsilon$ with the given limit, and it depends only on $h$ near the lines between $S_T$ and the last focal point. Continue $h$ with compact support and let $L_\epsilon$ consist of the lines that agree with those of $f$ far back. There the density of $\nu$ in terms of the incoming direction $v$ is computed from the Jacobi fields with $J(t)=(t-\tau_i)e_i+O(\epsilon)$. Their derivative in a direction $e_i$ changes until the time $\tau_i$ by $\epsilon\int_{-\infty}^{\tau_i}(t-\tau_i)\kappa_i\,dt$ to first order, since $J''=-R(J,v)v$. The change of $\tau_i$ itself gives no term of first order. As in the proof of Theorem~\ref{separatetimes}, the kernels for different focal times are orthogonal up to $O(\epsilon)$, uniformly also near collisions (see also \cite[Theorem~174]{GoelGaps}), so $|w^1\wedge\cdots\wedge w^d|$ changes only by $O(\epsilon^2)$ for unit vectors $w_i$. In a multiple kernel the volume changes by the trace over the kernel, which is the sum of the terms. The difference quotients are bounded, and this gives \eqref{eq:flat-I3}.
+
+For \eqref{eq:flat-I4} consider on $\mathbb R^n_y\times\mathbb R^n_x$ the forms $S^{ij}=\frac12\sum S_{ijkl}\,dy^k\wedge dy^l$ and
+\[
+  \Phi=\sum_{i<j}S^{ij}\wedge(*dx)_{ij},\qquad
+  dx^i\wedge dx^j\wedge(*dx)_{ij}=dx^1\wedge\cdots\wedge dx^n.
+\]
+The second Bianchi identity says $dS^{ij}=0$, so $\Phi$ is closed. On the graph $y=\nabla u(x)$, $x\in B$, we have $dy=D^2u\,dx$ and $\Phi=q_{\nabla u}(D^2u)\,dx$. Continue the graph for $r\ge1$ by $x=v\in S^d$ and $y=\nabla F(v)+tv$ with $t=t_u(v)+1-r$. Then $dy=(tI+D^2F)\,dv+v\,dt$, only the pairs that contain $v$ contribute, and $\Phi=-\sum_i(t-\tau_i)\kappa_i\,dr\wedge dv$. Since $\nabla u=\nabla F+t_uv$ on $S^d$, the two pieces form one continuous map of $\mathbb R^n$. The linear homotopy to the map with $u=0$ moves $y$ by a bounded amount and does not move $x$. For large $r$ it stays outside the support of $h$. By Stokes' theorem $\int\Phi$ does not depend on $u$. For $u=0$ it is $-\int|y|^{2-n}\operatorname{Ric}(\hat y,\hat y)\,dy$ with $\hat y=y/|y|$ and the linearized Ricci curvature. A linear $u$ gives the same value, so this does not change if $h$ is translated, and it tends to zero under large translations because $n\ge3$. So $\int\Phi=0$, that is,
+\begin{equation}\label{eq:flat-I6}
+  \int_Bq_{\nabla u}(D^2u)\,dx
+      =\int_{S^d}\sum_i\int_{-\infty}^{t_u(v)}
+                       (t-\tau_i)\kappa_i\,dt\,dv. \tag{6}
+\end{equation}
+Subtract \eqref{eq:flat-I6} from \eqref{eq:flat-I3}. For either order of $\tau_i$ and $t_u$ the difference is minus the integral of $|t-\tau_i|\kappa_i$ between them. All points in \eqref{eq:flat-I4} lie in the smallest ball that contains $\nabla u(B)$ and the focal points, because $\nabla F(v)+t_uv=\nabla u(v)$. So \eqref{eq:flat-I4} does not depend on how $h$ is continued outside this ball.
+\end{proof}
+
+In constant curvature $\kappa\equiv1$, taking the harmonic extension $u=\sum r^\ell f_\ell$ in \eqref{eq:flat-I4} gives $\dot I=-\tfrac12\sum_{\ell\ge1}(\lambda_\ell-d)\int_{S^d}|\nabla f_\ell|^2\,d\sigma$, in agreement with Theorem~\ref{separatetimes}.
+
+For symmetric matrices $P,Q$ let $P\circ Q$ be the curvature tensor with
+\[
+  \kappa(a,b)=P(a,a)Q(b,b)+P(b,b)Q(a,a)-2P(a,b)Q(a,b).
+\]
+If $H_1,H_2$ are smooth functions on $\mathbb R^n$, then $S=D^2H_1\circ D^2H_2$ satisfies the second Bianchi identity, so it is the linearized curvature of some symmetric two-tensor $h$ on $\mathbb R^n$ (by exactness of the Calabi complex on $\mathbb R^n$, see Calabi \cite{Ca} and Khavkine \cite{Kh}, or by applying the Poincar\'e lemma twice). If $H_1$ and $H_2$ are convex, then $\kappa\ge0$.
+
+\begin{theorem}\label{firstorder}
+Let $h$ be given on $\mathbb R^n$. We have $\dot I\le0$ for every smooth $f$, of any size, in the following cases.
+\begin{enumerate}[label=(\arabic*)]
+\item $S$ is a finite sum of tensors $D^2H_1\circ D^2H_2$ with smooth convex functions $H_1,H_2$ on $\mathbb R^n$, or an integral or a smooth limit of such sums.
+\item $n\ge4$ and there is a function $k\ge0$ with $k(y)\le\kappa_y\le C_nk(y)$ on all planes at $y$, where $C_n=n/(n-2)$ for even $n$ and $C_n=(n^2-1)/(n^2-2n-1)$ for odd $n$. In particular, $C_4=2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In the first case let $S=P\circ Q$ with $P=D^2H_1$, $Q=D^2H_2$. By adding small multiples of $|y|^2$ and passing to the limit we may assume that $H_1$ is strictly convex with $D^2H_1\ge cI$, and we change $H_1$ far away so that $D^2H_1$ is bounded. Let $u$ minimize $\int_BH_1(\nabla u)\,dx$ with $u=f$ on $S^d$. Then
+\begin{equation}\label{eq:flat-el}
+  \operatorname{tr}\big(D^2H_1(\nabla u)\,D^2u\big)=0. \tag{7}
+\end{equation}
+Since $f$ is smooth and $B$ is uniformly convex, linear barriers bound $\nabla u$ on $S^d$, and then in $B$ by the maximum principle for $\partial_ku$. So $u$ is smooth up to the boundary \cite[Chapters~13 and~15]{GiT}. The bound for $\nabla u$ does not depend on the values of $H_1$ far away. With $M=D^2u$ we have
+\[
+  q(M)=\operatorname{tr}(PM)\operatorname{tr}(QM)-\operatorname{tr}(PMQM)
+      =-\operatorname{tr}\big(P^{1/2}MQMP^{1/2}\big)\le0,
+\]
+and \eqref{eq:flat-I5} gives $\dot I\le0$. The derivative $\dot I$ is linear in $h$.
+
+In the second case let $u$ be the harmonic extension of $f$. Let $\lambda_i$ be the eigenvalues of $D^2u(x)$, with $p$ positive and $m$ negative ones, and $a=\sum(\lambda_i)_+=\sum(\lambda_i)_-$. The products with equal signs add up to at most $\frac{a^2}2(1-\frac1p)+\frac{a^2}2(1-\frac1m)$, those with opposite signs to $-a^2$. If $a>0$, then
+\[
+  q_{\nabla u}(D^2u)\le k\,a^2
+     \Big(C_n\big(1-\tfrac1{2p}-\tfrac1{2m}\big)-1\Big)\le0,
+\]
+since $p+m\le n$ gives $\frac1p+\frac1m\ge\frac4n$, and $\ge\frac{4n}{n^2-1}$ for odd $n$.
+\end{proof}
+
+The first case contains conformal metrics $e^{2\epsilon H}|dy|^2$ with convex $H$, where $H_1=\frac12|y|^2$, and the induced metrics of convex graphs in Minkowski space, where $H_1=H_2$. With $H_1$ close to $|y_n|$ and $H_2=\varphi(y_1,\ldots,y_d)$ one gets metrics that are almost flat outside a thin layer around a hyperplane, with a crease of second fundamental form $D^2\varphi$ there.
+
+\section{The inequality fails in variable curvature}\label{sec:fails}
+
+\begin{theorem}\label{fails}
+For every $n=d+1\ge4$ there are a closed Riemannian manifold $N$ of dimension $n$ with negative sectional curvature and a closed hypersurface in its universal cover that satisfies the assumptions of \eqref{eq:front}, such that the set $L$ of its inward normals satisfies $\int_L\nu>|S^d|$.
+\end{theorem}
+
+The idea is \emph{free stretching of orbits}: for fronts with a circle symmetry the integral of $\nu$ does not change at all if the orbits of the symmetry are stretched. Stretching them makes most planes very negatively curved in comparison with the others. Then the connection of the circle bundle can be changed a little in either direction without making the curvature positive, and this change has a nonzero effect of first order.
+
+\paragraph{Fronts with a symmetry.}
+Let $J\ne0$ be an antisymmetric matrix, $V(y)=Jy$, and $\eta_y(a)=\langle Jy,a\rangle$. Call functions and forms invariant if they are invariant under all $e^{\theta J}$. Let $f$ be invariant. Then $\nabla F$ commutes with $e^{\theta J}$, so $D^2F(v)Jv=J\nabla F(v)$, and $\langle Jv,\nabla F(v)\rangle=0$. Let $a_i=t-\tau_i$ and $p_i=\langle Jv,e_i\rangle$. Along the line $y=\nabla F(v)+tv$ this gives
+\begin{equation}\label{eq:fail-1}
+  \eta(v)=0,\qquad \eta(e_i)=\langle J\nabla F(v)+tJv,e_i\rangle=a_ip_i,\qquad V=\sum_ia_ip_ie_i. \tag{1}
+\end{equation}
+Let $\varphi$ be an invariant function, $\zeta$ an invariant one-form with $\zeta(V)=0$, and $\beta=d\zeta$. For orthonormal $a,b$ put $\omega=\langle Ja,b\rangle$ and $w=\eta(b)a-\eta(a)b$. From $\partial_a\eta(b)=\omega=-\partial_b\eta(a)$ and $\partial_a\eta(a)=\partial_b\eta(b)=0$ we get with \eqref{eq:flat-kappa} of Section~\ref{sec:flat}
+\begin{equation}\label{eq:fail-2}
+\begin{aligned}
+  \kappa_{\varphi\,\eta\otimes\eta}(a,b)&=\tfrac12\big(D^2\varphi(w,w)
+      +6\omega\,d\varphi(w)+6\varphi\,\omega^2\big),\\
+  \kappa_{\eta\otimes\zeta+\zeta\otimes\eta}(a,b)&=3\omega\,\beta(a,b)+(\partial_w\beta)(a,b).
+\end{aligned} \tag{2}
+\end{equation}
+On the plane of $v$ and $e_i$ we have $w=a_ip_iv$ and $\omega=p_i$. So the first line is $\frac12p_i^2(a_i^3\varphi)''/a_i$ and the second line is $p_i(3\beta_i+a_i\beta_i')$ with $\beta_i=\beta(v,e_i)$ and derivatives in $t$. We cut $\varphi$ and $\zeta$ off by invariant functions far away. Then $\int_{-\infty}^{\tau_i}(a_i^3\varphi)''dt=0$, because $(a_i^3\varphi)'=0$ at $a_i=0$, and one integration by parts in the second case gives with \eqref{eq:flat-I3} of Section~\ref{sec:flat}
+\begin{equation}\label{eq:fail-3}
+  \dot I(\varphi\,\eta\otimes\eta)=0,\qquad
+  \dot I(\eta\otimes\zeta+\zeta\otimes\eta)=E(f,\zeta)
+     :=\int_{S^d}\sum_ip_i\int_{-\infty}^{\tau_i}a_i\,\beta(v,e_i)\,dt\,dv. \tag{3}
+\end{equation}
+The first equation is exact and not only true to first order. For every $\varphi$ with $1+\varphi|V|^2>0$ the metric $|dy|^2+\varphi\,\eta\otimes\eta$ has the same geodesics orthogonal to the orbits as the flat metric, hence the same Jacobi fields $a_ie_i$, and the length of $e_i$ at the focal point is one, since $\eta(e_i)=0$ there. We note that $\beta(V,\cdot)=0$, since $\zeta$ is invariant and $\zeta(V)=0$. So by \eqref{eq:fail-1}
+\begin{equation}\label{eq:fail-4}
+  \sum_ia_ip_i\,\beta(v,e_i)=0\qquad\text{for all }t. \tag{4}
+\end{equation}
+In dimension $n=3$, the orbit direction $V$ and the normal $v$ leave only one remaining direction in $v^\perp$, so \eqref{eq:fail-4} forces $\beta(v,e_i)=0$ whenever $p_i\ne0$ (for $a_i\ne0$) and hence $E(f,\zeta)$ vanishes identically; this explains why the construction starts in dimension four.
+
+\paragraph{Reduction to $E(f,\zeta)\ne0$.}
+Suppose that $E(f,\zeta)\ne0$ for some $f$ and $\zeta$. Let the hypersurface $S_T$ of $f$, which contains all lines up to the last focal point, lie in $|y|<R_1$, and let $R>R_1$. On $|y|\le R$ take $\varphi=D^{-2}$ with $D=2R^2-|y|^2$, and continue it as a smooth invariant function to $\mathbb R^n$. By \eqref{eq:fail-2} we have for $|y|\le R$
+\begin{equation}\label{eq:fail-5}
+  \kappa_{\varphi\,\eta\otimes\eta}(a,b)=\frac{2|w|^2}{D^3}
+      +3\Big(\frac{\omega}{D}+\frac{2\langle y,w\rangle}{D^2}\Big)^2
+      \ \ge\ c\,(|w|^2+\omega^2) \tag{5}
+\end{equation}
+with some $c>0$. The second curvature in \eqref{eq:fail-2} is at most $C(|w|+|\omega|)$ in absolute value. So for $\Lambda>0$ and $\delta=C^2/(c\Lambda)$ the tensor
+\begin{equation}\label{eq:fail-6}
+  h=\Lambda\varphi\,\eta\otimes\eta\pm(\eta\otimes\zeta+\zeta\otimes\eta)
+                         +\tfrac\delta2|y|^2\,|dy|^2 \tag{6}
+\end{equation}
+has $\kappa_h\ge\Lambda c(|w|^2+\omega^2)-C(|w|+|\omega|)+\delta\ge\delta/2$ on $|y|\le R$. Here we use that $\kappa=\delta$ for the last term and $\Lambda cs^2-Cs\ge-C^2/(4\Lambda c)$ for real $s$. By \eqref{eq:fail-3}, $\dot I(h)=\pm E(f,\zeta)+\delta\,\dot I(\frac12|y|^2|dy|^2)$. Choose the sign so that the first term is positive, and then $\Lambda$ large. Then $\dot I(h)>0$.
+
+\paragraph{Closing up.}
+Let $\chi$ be a smooth function, $\chi=1$ for $|y|\le R$ and $\chi=0$ for $|y|\ge2R$, and $\psi$ a smooth convex function of $|y|$ that is zero for $|y|\le R_1$ and has $D^2\psi>0$ for $|y|>R_1$. Put
+\[
+  g_\epsilon=e^{2\epsilon\mu\psi}|dy|^2+\epsilon\chi h.
+\]
+To first order the negative of the curvature of $g_\epsilon$ is $\epsilon$ times $\mu(D^2\psi(a,a)+D^2\psi(b,b))+\kappa_{\chi h}(a,b)$. This is positive on $|y|\le2R$ if $\mu$ is large. So $g_\epsilon$ is negatively curved there for small $\epsilon>0$. On $|y|\le R_1$ it is $|dy|^2+\epsilon h$. So $\int_{L_\epsilon}\nu=|S^d|+\epsilon\dot I(h)+o(\epsilon)>|S^d|$ for small $\epsilon>0$, and the hypersurface $S_T$ satisfies the assumptions of \eqref{eq:front}.
+
+Fix such an $\epsilon$. For $|y|\ge2R$ the metric is $d\rho^2+G(\rho)^2d\theta^2$ with the round metric $d\theta^2$ on $S^d$, $d\rho=e^{\epsilon\mu\psi}d|y|$ and $G=|y|e^{\epsilon\mu\psi}$. Then $G'=1+\epsilon\mu|y|\psi'(|y|)>1$ and $G''>0$. The curvature of such a metric is between $-G''/G$ and $-(G'^2-1)/G^2$ on every plane. So it stays negative if we change $G$ from some $\rho_1$ on into a solution of $G''=k(\rho)G$ with a smooth positive function $k$ that agrees with $G''/G$ near $\rho_1$. Let $k$ be equal to a constant $K$ from $\rho_2>\rho_1$ on. Then $G'^2-KG^2$ is constant for $\rho\ge\rho_2$. As $\rho_2\to\rho_1$, with $k$ bounded, the value of $(G'^2-1)/G^2$ at $\rho_2$ tends to its value at $\rho_1$, which is positive. So by the intermediate value theorem we can choose $K>0$ such that it is equal to $K$, if $\rho_2$ is close to $\rho_1$. Then $G=K^{-1/2}\sinh(\sqrt K(\rho+\rho_0))$ for $\rho\ge\rho_2$, and outside a ball our metric is the metric of hyperbolic space of curvature $-K$ outside a ball of some radius $r_0$. There is a closed manifold of dimension $n$ and constant curvature $-K$ with injectivity radius larger than $r_0$. Indeed closed hyperbolic manifolds exist in every dimension \cite{Bo}, and their fundamental groups are residually finite \cite{Mal}. Replace a ball of radius $r_0$ in it by our ball. The result is a closed manifold $N$ of negative curvature, and our ball lifts isometrically to its universal cover. This proves the theorem, once we have $f$ and $\zeta$ with $E(f,\zeta)\ne0$.
+
+\paragraph{A polynomial formula.}
+Let $\beta$ have coefficients that are homogeneous polynomials of degree two. Along a line write $\beta_{y(t)}(v,\cdot)=\lambda_0+t\lambda_1+t^2\lambda_2$ with linear forms $\lambda_k$ that depend on $v$. By \eqref{eq:fail-4} the integrals over the common interval $(-\infty,0)$ add up to zero. So in \eqref{eq:fail-3} we can write $\int_0^{\tau_i}$ in place of $\int_{-\infty}^{\tau_i}$, with the orientation if $\tau_i<0$, and $\int_0^\tau(t-\tau)t^kdt=-\tau^{k+2}/((k+1)(k+2))$ for both signs of $\tau$. Since $D^2F(v)e_i=-\tau_ie_i$, we get
+\begin{equation}\label{eq:fail-7}
+  E(f,\zeta)=-\int_{S^d}\sum_{k=0}^2\frac{(-1)^k}{(k+1)(k+2)}\,
+        \lambda_k\big(D^2F(v)^{k+2}Jv\big)\,dv. \tag{7}
+\end{equation}
+If we count the time from the point with $\langle y,v\rangle=0$, that is, write $y=\nabla f(v)+sv$ with $s=f+t$ and $\beta_y(v,\cdot)=\sum s^k\lambda_k$, then the same formula holds with $A=D^2F(v)-f(v)I$ in place of $D^2F(v)$. On $v^\perp$ this is the Hessian of $f$ on the sphere.
+
+\paragraph{Dimension four.}
+Let $\mathbb R^4=\mathbb C^2$ and $Jz=iz$. We use the Hopf map
+\[
+  \mathbf n(z)=(x_1,x_2,x_3)=\big(2\operatorname{Re}z_1\bar z_2,\ 2\operatorname{Im}z_1\bar z_2,\ |z_1|^2-|z_2|^2\big),
+  \qquad|\mathbf n(z)|=|z|^2,
+\]
+the form $\zeta=x_2\,dx_3$, so $\beta=dx_2\wedge dx_3$, and $f(v)=g(\mathbf n(v))$ for a function $g$ on the unit sphere $S^2$. Let $m=\mathbf n(v)$. For $e$ orthogonal to $v$ and $Jv$ the vector $\bar e=\frac12d\mathbf n_v(e)\in T_mS^2$ has the length of $e$, and $\overline{Je}=-\mathcal J\bar e$ with $\mathcal Ja=m\times a$. Let $p=\nabla g$ at $m$. In the decomposition $v^\perp=\mathbb RJv\oplus T_mS^2$ we have
+\[
+  \nabla f=2p,\qquad
+  A=\begin{pmatrix}0&q^T\\q&A_0\end{pmatrix},\qquad A_0=4\nabla^2g,\qquad q=\overline{J\nabla f}=-2\mathcal Jp,
+\]
+because $D^2F(v)Jv=J\nabla F(v)$. The powers of $A$ on $Jv$ are
+\[
+  A^2Jv=\binom{|q|^2}{A_0q},\quad A^3Jv=\binom{\langle q,A_0q\rangle}{|q|^2q+A_0^2q},\quad
+  A^4Jv=\binom{|q|^4+|A_0q|^2}{\langle q,A_0q\rangle q+|q|^2A_0q+A_0^3q}.
+\]
+At $y=\nabla f+sv$ the derivative of $\mathbf n$ is $v\mapsto2(sm+2p)$, $e\mapsto2s\bar e-4\langle p,\bar e\rangle m$, and $Jv\mapsto4\mathcal Jp$. Let $b$ be the unit vector of the $x_1$ axis, so that $\beta(a,a')=\langle b,d\mathbf n(a)\times d\mathbf n(a')\rangle$. Then
+\[
+\begin{aligned}
+  \beta_y(v,Jv)&=8\big(2|p|^2\langle b,m\rangle-s\langle b,p\rangle\big),\\
+  \beta_y(v,e)&=4s^2\langle b,\mathcal J\bar e\rangle+8s\langle\mathcal Jp,\bar e\rangle\langle b,m\rangle
+              +16\langle p,\bar e\rangle\langle b,\mathcal Jp\rangle.
+\end{aligned}
+\]
+Insert this into \eqref{eq:fail-7}. Let $P=(\Delta g)I-\nabla^2g=-\mathcal J\,\nabla^2g\,\mathcal J$, and note that $\langle b,m\rangle=x_1$ and that $\nabla x_1$ is the tangential part of $b$. The integral of a function of $\mathbf n(v)$ over $S^3$ is $\frac\pi2$ times its integral over $S^2$. With $\langle b,p\rangle\langle p,a\rangle+\langle b,\mathcal Jp\rangle\langle\mathcal Jp,a\rangle=|p|^2\langle b,a\rangle$ for tangent vectors $a$ we obtain
+\begin{equation}\label{eq:fail-8}
+\begin{aligned}
+  E(f,\zeta)=-\frac{64\pi}3\int_{S^2}\Big(&x_1|p|^4+x_1|Pp|^2
+    +\tfrac74|p|^2\langle\nabla x_1,Pp\rangle\\
+    &-\tfrac34\langle\nabla x_1,p\rangle\langle p,Pp\rangle
+    +\langle\nabla x_1,P^3p\rangle\Big)dm.
+\end{aligned} \tag{8}
+\end{equation}
+
+Now let $g=x_3+\alpha x_1x_3$ with a real parameter $\alpha$. At $\alpha=0$ we have $p=\nabla x_3$ and $P=-x_3I$, and the integrand in \eqref{eq:fail-8} is odd in $x_1$. Let $\xi_i=\nabla x_i$, so $|\xi_1|^2=1-x_1^2$, $|\xi_3|^2=1-x_3^2$, $\langle\xi_1,\xi_3\rangle=-x_1x_3$. The derivatives in $\alpha$ at $\alpha=0$ are
+\[
+  p'=x_1\xi_3+x_3\xi_1,\quad P'=-4x_1x_3I-(\xi_1\otimes\xi_3+\xi_3\otimes\xi_1),\quad
+  (Pp)'=-4x_1x_3\xi_3-\xi_1.
+\]
+So the derivatives of the five terms in \eqref{eq:fail-8}, without their coefficients, are
+\[
+\begin{aligned}
+  &4x_1^2(1-x_3^2)(1-2x_3^2),\qquad 2x_1^2x_3^2(3-4x_3^2),\\
+  &2x_1^2x_3^2(1-2x_3^2)+(1-x_3^2)(4x_1^2x_3^2-1+x_1^2),\\
+  &-x_3^2(1-x_3^2)(1-2x_1^2)+x_1^2x_3^2(4-6x_3^2),\\
+  &11x_1^2x_3^4-x_3^4-3x_3^2(1-x_3^2)(1-x_1^2).
+\end{aligned}
+\]
+The means over $S^2$ of $x_1^2,x_3^4,x_1^2x_3^2,x_1^2x_3^4$ are $\frac13,\frac15,\frac1{15},\frac1{35}$. So the five means are
+\[
+  \tfrac{16}{21},\quad\tfrac6{35},\quad-\tfrac8{35},\quad\tfrac4{105},\quad-\tfrac6{35},
+\]
+and with the coefficients $1,1,\frac74,-\frac34,1$ they add up to $\frac13$. Therefore
+\begin{equation}\label{eq:fail-9}
+  \frac{d}{d\alpha}\Big|_{\alpha=0}E(f,\zeta)=-\frac{64\pi}3\cdot4\pi\cdot\frac13=-\frac{256\pi^2}9. \tag{9}
+\end{equation}
+So $E(f,\zeta)\ne0$ for small $\alpha\ne0$, and Theorem~\ref{fails} holds for $n=4$. On $S^3$ we have $f=(|z_1|^2-|z_2|^2)(1+2\alpha\operatorname{Re}z_1\bar z_2)$.
+
+\paragraph{Higher dimensions.}
+Let $n>4$ and write $y=(z,y'')$ with $z\in\mathbb C^2$, $Jy=(iz,0)$. Let $f_0$ be an invariant function on $S^3$ with $E(f_0,\zeta)\ne0$, $F_0$ its extension of degree one, and continue $\zeta$ to $\mathbb R^n$ by $\zeta=x_2\,dx_3$. For $\varrho>0$ let $F_\varrho(z,y'')=\chi_1\big(|z|/(\varrho|y''|)\big)F_0(z)$ with a smooth function $\chi_1$ that is zero near $0$ and one on $[1,\infty)$. This is a smooth invariant function on $\mathbb R^n\setminus0$ of degree one. Let $f_\varrho$ be its restriction to $S^d$. At a point $v=(r\hat v,v'')$ of $S^d$ with $|\hat v|=1$ and $r\ge\varrho|v''|$ we have $D^2F_\varrho=r^{-1}D^2F_0(\hat v)$ on $\mathbb C^2$ and zero on $\mathbb R^{n-4}$, $Jv=rJ\hat v$, and $\beta_{y(t)}(v,\cdot)=r\,\beta_{\hat y(rt)}(\hat v,\cdot)$, where $\hat y$ is the line of $f_0$ in direction $\hat v$. So $\lambda_k=r^{k+1}\hat\lambda_k$, and the integrand in \eqref{eq:fail-7} at $v$ is the one for $f_0$ at $\hat v$. On the set $r\le\varrho|v''|$ we have $|D^2F_\varrho|\le C/\varrho$, $|\nabla F_\varrho|\le C$, and $|Jv|\le\varrho$, so the integrand is at most $C\varrho^{-3}$, and the set has volume at most $C\varrho^4$. Hence
+\[
+  E(f_\varrho,\zeta)\to\frac{|S^d|}{|S^3|}\,E(f_0,\zeta)\ne0\qquad(\varrho\to0).
+\]
+This finishes the proof of Theorem~\ref{fails}. \qed
+
+\paragraph{Fronts that are symmetric under reversal.}
+The conjugacy $h$ in the proof of Theorem~\ref{implication} commutes with $w\mapsto-w$, so its fronts have $L=-L$. In our setting this means that $f$ is odd. Then we can take for $L_\epsilon$ the unit vectors at the points $\nabla F(v)$ that are dual for $g_\epsilon$ to the covectors $v$, up to a positive factor, and $L_\epsilon=-L_\epsilon$. Such a set does not consist of inward normals itself, but $\psi_{-T}L_\epsilon$ does for large $T$, and it has the same $\int\nu$. The functions $f$ above are even. We show that for $n=4$ the inequality \eqref{eq:front} is false also for hypersurfaces whose set of inward normals is $\psi_{-T}L$ for some $T$ and some Legendrian sphere with $L=-L$. Let $J(z_1,z_2)=(iz_1,2iz_2)$. For $v$ with $z_1,z_2\ne0$ the vector $-v$ is not in the orbit of $v$, and there are many odd invariant functions, for example $\operatorname{Re}(z_1^2\bar z_2)$ times a function of $|z_1|^2$ on $S^3$. Everything up to the end of the closing up above holds for this $J$. So we need $E(f,\zeta)\neq0$ for some odd $f$ and some $\zeta$.
+
+Let $f$ be odd and let $v_0$ be such that $\tau_1<\tau_2<\tau_3$, $p_1\ne0$, $e_1\not\parallel Jv_0$, and $e_1(\tau_1)\ne0$ at $v_0$, such that $y_0=\nabla F(v_0)+\tau_1v_0$ has a nonzero component $z_1$, and such that the other two focal points on the line of $v_0$ are not in the orbit of $y_0$. Such $f$ exist. The derivatives of $f$ at $v_0$ in directions transverse to the orbit can be prescribed. If $\nabla f(v_0)\ne0$, then $Jv_0$ is not an eigenvector of $D^2F(v_0)$, because $D^2F(v_0)Jv_0=J\nabla F(v_0)$ and $J$ is invertible. For a generic transverse Hessian the eigenvalues are simple, $e_1$ is neither parallel nor orthogonal to $Jv_0$, and the two conditions on the focal points hold. The third derivative in the transverse part of $e_1$ enters $e_1(\tau_1)$ with a nonzero factor.
+
+By \eqref{eq:fail-4} the sum in \eqref{eq:fail-3} vanishes for $t$ before the first focal time. Near $(v_0,\tau_1)$ the map $(v,t)\mapsto\nabla F(v)+tv$ is a fold. Its image near $y_0$ is one side of a hypersurface $\mathcal C$ with normal $e_1$. A point on this side has a preimage with $t<\tau_1$, which contributes nothing to \eqref{eq:fail-3}, and one with $t>\tau_1$, where the sum over the $i$ with $\tau_i>t$ is $-a_1p_1\beta(v,e_1)$ by \eqref{eq:fail-4}. Since $dy=|a_1a_2a_3|\,dt\,dv$, the preimages near $(v_0,\tau_1)$ contribute
+\begin{equation}\label{eq:fail-10}
+  -\int_{\text{one side of }\mathcal C}\frac{p_1\,\beta(v,e_1)}{|a_2a_3|}\,dy. \tag{10}
+\end{equation}
+The action is free near $y_0$. So there is an invariant form $\zeta_0$ near the orbit of $y_0$ with $\zeta_0(V)=0$ that is dual to $v_0$ at $y_0$. Let $\zeta=\chi_r\zeta_0$, where $\chi_r\ge0$ is an invariant bump function of width $r$ around the orbit of $y_0$. The preimages of points at distance $r$ from $y_0$ have $|v-v_0|\le C\sqrt r$. So $\beta(v,e_1)=-\partial_{e_1}\chi_r$ up to terms that are smaller by a factor $\sqrt r$, and \eqref{eq:fail-10} is a nonzero constant times $\int_{\mathcal C}\chi_r$, up to such terms. (The line of $v_0$ may also meet the orbit of $y_0$ at a second time that is not focal; such crossings contribute only $O(r\int_{\mathcal C}\chi_r)$, by the same integration by parts.) The line of $-v$ is the line of $v$ with the opposite direction. There $y_0$ belongs to the last focal time, and the contribution is again \eqref{eq:fail-10} with the same sign, because $a_1$, $p_1$, and $\beta(v,\cdot)$ all change their signs. Now fix an odd invariant function $k$ with support near the orbits of $\pm v_0$ and $e_1(k)\neq0$ at $v_0$, and then a small $\sigma\ne0$. If $f$ is replaced by $f+\sigma k$, then $\mathcal C$ moves away from $y_0$. The contribution of the $v$ near the orbits of $\pm v_0$ becomes at most $C_\sigma r\int_{\mathcal C}\chi_r$ for small $r$, and the contribution of all other $v$ does not change. So $E(f,\zeta)$ and $E(f+\sigma k,\zeta)$ are different if $r$ is small, and one of them is not zero.
+
+\paragraph{What this means for marked lengths.}
+Let $n=4$ and let $\epsilon\to0$ in the closing up, with all other choices fixed and $\rho_2$ close to $\rho_1$. Then $K$ is comparable to $\epsilon$. Scale the lengths by $\sqrt K$. The metric then has curvature $-1$ outside a ball of diameter $O(\sqrt\epsilon)$, bounded curvature in the ball, and we can use one fixed closed hyperbolic manifold. A segment of length one in the universal cover meets a bounded number of copies of the ball, and minimizes length. So it has length $O(\sqrt\epsilon)$ in them, and for small $\epsilon$ the two integral conditions of \cite[Theorem~35.1]{GoelAnosov} hold. Hence $N$ is determined by its marked length spectrum, although \eqref{eq:front} is false for its universal cover.
+
+So for some $N$ rigidity does not follow from \eqref{eq:front} for one fibre at a time. Other inequalities for one fibre may still hold. Rigidity for $n\ge4$ is known without \eqref{eq:front} if the target satisfies a pinching condition \cite{WPI,WPB,GoelAnosov}, and if the feet of each fibre $h(S_xX)$ form a set of bounded size \cite[Theorem~1.9]{GoelAlmostSym}, where one compares two determinants of a map from $X$ to the target. One can also use that \eqref{eq:front} is needed only in the mean over the points $x$. There is some room for this. In the setting of Section~\ref{sec:flat} let $\kappa\ge0$ and let the curvature tensor be bounded on $\mathbb R^n$. Consider all translates of one front, whose normals form the sets $x+L_0$. Use \eqref{eq:flat-I4} of Section~\ref{sec:flat} with one function $u$ and its translates. It is linear in the curvature near the front. So the mean of $\dot I$ over all $x$ in a ball of radius $\rho$ is, up to $O(1/\rho)$, the value of $\dot I$ for the mean of the curvature tensor over this ball, a constant tensor with $\kappa\ge0$. For a constant tensor \eqref{eq:flat-I4} is quadratic in $f$, if $u$ is linear in $f$. So $\dot I$ is the coefficient of $\epsilon^2$ in Theorem~\ref{separatetimes} for $f$ of any size, and it is not positive.
+
+\part*{Part II: S-Curvature and Busemann Volume at Constant Geodesic Flow}
+
+\section{S-curvature as the gradient of Busemann volume}\label{sec:finsler}
+
+This section is self-contained and independent of Part~I. Let $M$ be a closed connected manifold of dimension $n\ge2$ and $F$ a smooth Finsler metric on $M$ with strongly convex unit balls, not necessarily reversible. Let $B_x\subset T_xM$ be its unit ball, $B_x^\circ\subset T_x^*M$ the polar body, and $\omega_n$ the volume of the Euclidean unit ball. The volumes
+\[
+  \mathcal B(F)=\int_M\frac{\omega_n}{|B_x|}\,dx,\qquad
+  \mathcal H(F)=\int_M\frac{|B_x^\circ|}{\omega_n}\,dx
+\]
+are those of Busemann and of Holmes and Thompson. Both integrands are densities, so no background metric is needed.
+
+Let $V$ be the bundle of oriented lines through the origin of $T^*M$. The canonical one-form gives the contact form $\alpha_F=p\,dx/F^*(p)$ on $V$, where $F^*$ is the dual norm. Its Reeb flow is the geodesic flow of $F$, with generator $X$. We identify $V$ with the unit tangent bundle of $F$ by the Legendre map. A \emph{strict contact diffeomorphism} between two Finsler unit bundles (identified with $V$) is a diffeomorphism pulling back one contact form to the other. A \emph{deformation with constant geodesic flow} is a smooth path $F_s$ of Finsler metrics, $F_0=F$, for which there is a smooth path of strict contact diffeomorphisms $\theta_s$ of $V$ with $\theta_0=\mathrm{id}$ and
+\begin{equation}\label{eq:fin-1}
+  \theta_s^*\alpha_{F_s}=\alpha_F. \tag{1}
+\end{equation}
+The function $u=\alpha_F(\dot\theta_0)$ on $V$ is its generator. Two choices of $\theta_s$ for the same path $F_s$ change $u$ by a function invariant under the flow, which changes neither \eqref{eq:fin-2} nor \eqref{eq:fin-3} below. Every smooth function $u$ on $V$ is the generator of such a deformation, see below. If $F$ is reversible and $u$ is odd under $v\mapsto-v$, then the $F_s$ can be taken reversible. Conversely, if all $F_s$ are reversible, then $Xu$ is even by \eqref{eq:fin-4} below. As $X$ changes the parity, the even part of $u$ is invariant under the flow, so it does not enter the formulas below, and we can take $u$ odd.
+
+Write $g_v=\frac12D^2F^2$ for the fundamental tensor at $v\in T_xM\setminus0$. The distortion $\tau$ and the S-curvature of Shen \cite{Sh1} for the Busemann volume are
+\[
+  \tau(v)=\log\frac{\sqrt{\det g_v}\,|B_x|}{\omega_n},\qquad S=X\tau,
+\]
+with $\det g_v$ and $|B_x|$ taken in the same linear coordinates. Here $S$ is a function on $V$, that is, on unit vectors; on all nonzero vectors it is extended with degree one, and we say that $F$ has \emph{constant S-curvature} if $S=(n+1)cF$ for a constant $c$. Let $\mu$ be the measure of $\alpha_F\wedge(d\alpha_F)^{n-1}$ on $V$, normalized to have mass $\mathcal H(F)$.
+
+\begin{theorem}\label{first}
+Let $F_s$ be a deformation with constant geodesic flow and generator $u$. Then $\mathcal H(F_s)$ is constant, and
+\begin{equation}\label{eq:fin-2}
+  \frac d{ds}\Big|_{s=0}\mathcal B(F_s)=-2n\int_Vu\,S\,e^{-2\tau}\,d\mu. \tag{2}
+\end{equation}
+So $F$ is a critical point of $\mathcal B$ among all Finsler metrics with the same geodesic flow, that is, along all deformations as in \eqref{eq:fin-1}, if and only if its S-curvature vanishes. If $F$ is reversible, then it is enough to test with reversible deformations.
+\end{theorem}
+
+In terms of the generator the gradient of $\mathcal B$ at $F$ for the inner product of $L^2(e^{-2\tau}\mu)$ is $-2nS$.
+
+\begin{corollary}\label{transitive}
+Suppose that the geodesic flow of $F$ has a dense orbit.
+\begin{enumerate}[label=(\alph*)]
+\item $F$ is a critical point as in Theorem~\ref{first} if and only if it is Riemannian.
+\item If $F$ has constant S-curvature, then it is Riemannian.
+\item If $F$ is critical, then $\mathcal B(F)=\mathcal H(F)$, and $\mathcal B(F')>\mathcal B(F)$ for every reversible Finsler metric $F'$ that is not Riemannian, on a closed manifold, whose geodesic flow is conjugate to that of $F$ by a strict contact diffeomorphism.
+\end{enumerate}
+\end{corollary}
+
+Constant S-curvature means $S=(n+1)cF$ with a constant $c$. Shen \cite{Sh2} proved (b) for negative flag curvature. Garc\'ia, Barbosa Gomes, and Ruggiero \cite[Theorem~B]{GBR} proved it for metrics without conjugate points that have a transitive geodesic flow, continuous Green bundles, and a hyperbolic closed geodesic. Corollary~\ref{transitive} needs only the dense orbit, and the proof is short because $S=0$ says that the distortion is constant along geodesics. Their Theorem~C, where the flow is transitive as well, is also contained here. Their Theorem~A for real analytic metrics does not assume a dense orbit and is not contained here. The proof of (b) works in the same way for the S-curvature of any smooth volume form in place of the Busemann volume. The dense orbit cannot be omitted: the S-curvature of Berwald metrics vanishes \cite{Sh1}, so for example a flat torus with a constant reversible norm that is not Euclidean is a critical point with $\mathcal B>\mathcal H$.
+
+\begin{theorem}\label{second}
+Let $F_s$ be a deformation with constant geodesic flow and generator $u$ of a Riemannian metric $g$. Let $Xu=\sum_ka_k$ be the expansion into spherical harmonics of degree $k$ on the unit spheres $S_xM$ and $\lambda_k=k(k+n-2)$. Then
+\begin{equation}\label{eq:fin-3}
+  \frac{d^2}{ds^2}\Big|_{s=0}\mathcal B(F_s)
+     =n\sum_{k\ge1}(\lambda_k-2n)\,\|a_k\|^2, \tag{3}
+\end{equation}
+with the norm of $L^2(\mu)$. The factor is $-(n+1)$ for $k=1$, zero for $k=2$, and positive for $k\ge3$. In particular the second variation is nonnegative for odd $u$. If $g$ has negative sectional curvature and $u$ is odd, then it is zero if and only if $u(v)=\omega(v)$ for a one-form $\omega$ on $M$. These $u$ generate deformations by diffeomorphisms of $M$ to first order.
+\end{theorem}
+
+Among the reversible metrics with the same geodesic flow, a Riemannian metric is an absolute minimum of $\mathcal B$, by the inequality of Blaschke and Santal\'o as in the proof of Corollary~\ref{transitive}. Among all Finsler metrics with this flow it is a saddle point. Reversible metrics that are not Riemannian have larger $\mathcal B$, and there are such metrics arbitrarily close to $g$. For example let $x$ be normal coordinates at a point, $\chi$ a cutoff function equal to one near the point, and $u=\chi(x)\,x_1v_1^3$ on unit vectors. Then $Xu=v_1^4$ at $x=0$, which is not a quadratic form on the unit sphere; since a limit of quadratic forms is a quadratic form, by \eqref{eq:fin-4} below $F_s$ is not Riemannian for small $s\ne0$. On the other side, for a nonconstant function $u=f(x)$ on $M$ and $0<|s|<1/\max|df|$, the Randers metrics $F_s=\sqrt g-s\,df$ have the same geodesic flow up to conjugacy: their unit covectors are those of $g$ translated by $-s\,df$, which changes the contact form by an exact form removed by a shift of time by $sf$ along the flow of $F_s$ (this shift is a diffeomorphism because $1+X(sf)>0$), and the generator of this deformation is $f$. The unit ball is an ellipsoid of volume $\omega_n(1-s^2|df|^2)^{-(n+1)/2}$, so $\mathcal B(F_s)=\int(1-s^2|df|^2)^{(n+1)/2}\,d\mathrm{vol}_g<\operatorname{vol}(M,g)$.
+
+\begin{corollary}\label{lengths}
+Let $g$ be a smooth Riemannian metric on a closed manifold $N$ and $F$ a smooth reversible Finsler metric on a closed manifold $M$, both with Anosov geodesic flow, for example $g$ of negative curvature. Suppose that the geodesic flows are conjugate by a homeomorphism that preserves time. Then
+\[
+  \mathcal B(M,F)\ge\operatorname{vol}(N,g),
+\]
+with equality if and only if $F$ is Riemannian.
+\end{corollary}
+
+The input is a theorem of D'Ambrosio \cite[Theorem~1.2]{D}, which says that such a homeomorphism is a $C^1$ diffeomorphism preserving the contact forms and, by its proof, their differentials; the volume step is the argument of \cite[Theorem~1.3]{D} applied to a Finsler metric. By Wu and Peng \cite[Theorem~1.1]{WPSmooth} the conjugacy is even smooth, which is not needed here. For $n=2$ the inequality is contained in Cossarini and Sabourau \cite[Theorem~1.2]{CS} together with Dur\'an's inequality \cite{Du}, with equality only for Riemannian metrics.
+
+\paragraph{The question of Burns and Katok.}
+Two closed negatively curved manifolds with the same marked length spectrum have geodesic flows conjugate by a strict contact diffeomorphism, see \cite[\S5.1]{D} and \cite[Theorem~1.1]{WPSmooth} (their Corollary~1.2 treats two metrics on the same manifold). Suppose in addition that the two are metrics $g_1$ and $g_2$ on the same smooth manifold $M$; this is a restriction, since in dimension at least four it is not known in general that equal marked lengths give a diffeomorphism between the two manifolds. If $g_1$ and $g_2$ are not isometric, then by the results above they are two absolute minima of the functional $\mathcal B$ on the reversible Finsler metrics on $M$ whose geodesic flow is conjugate to that of $g_1$ by a strict contact diffeomorphism, and $\mathcal B$ has no critical points above the minimum. One would like to conclude by a minimax argument on paths between the two metrics, but we do not know whether such paths exist, and we have no compactness for minimax sequences. Thus we obtain no result on the Burns--Katok conjecture.
+
+\paragraph{Related variational results.}
+\'Alvarez Paiva and Balacheff \cite{APB} show in contact geometry that a contact form has all orbits closed with the same prime period if and only if its volume is stationary under all deformations of the form with constant systole. Here the contact form is fixed up to diffeomorphism and the fibration over $M$ varies. The deformations themselves are classical, and it is well known that they lead to metrics that are not Riemannian (see D'Ambrosio \cite[\S13]{DAgeneric}). Cossarini and Sabourau \cite[\S14]{CS} use them to find, for every reversible Finsler metric on a closed manifold, metrics that are not isometric to it and have the same marked length spectrum and the same Holmes--Thompson volume. They prove \cite[Theorem~1.2]{CS} that a reversible metric with Anosov geodesic flow on a surface has the smallest Holmes--Thompson area among reversible metrics on that surface with marked lengths at least as large. With Dur\'an's inequality \cite{Du} the area of a Riemannian metric of this kind is then also a lower bound for their Busemann area.
+
+\paragraph{Generators.}
+All forms $\alpha_{F_s}$ define the same contact structure on $V$, and $\alpha_{F_s}=(F^*/F_s^*)\alpha_F$. Differentiate \eqref{eq:fin-1} at $s=0$. The vector field $\dot\theta_0$ preserves the contact structure and has $\alpha_F(\dot\theta_0)=u$, so $L_{\dot\theta_0}\alpha_F=(Xu)\,\alpha_F$. Hence $\partial_s\log F_s^*=Xu$ at $s=0$. Since $F_s(v)=\max_pp(v)/F_s^*(p)$, we have at the vector $v$ corresponding to $p$
+\begin{equation}\label{eq:fin-4}
+  \partial_s\big|_{s=0}\log F_s(v)=-(Xu)(v). \tag{4}
+\end{equation}
+Conversely, let $u$ be a smooth function on $V$ and $\theta_s$ the flow of the contact vector field $W$ with $\alpha_F(W)=u$. Then $(\theta_s^{-1})^*\alpha_F=e^{q_s}\alpha_F$ with a smooth function $q_s$, and $F_s^*=e^{-q_s}F^*$ defines a Finsler metric for small $s$ that satisfies \eqref{eq:fin-1}. If $F$ is reversible and $u$ is odd, then $W$ is invariant under the involution $\iota$ of $V$, because $\iota^*\alpha_F=-\alpha_F$. So $\theta_s$ commutes with $\iota$, and $F_s$ is reversible.
+
+\paragraph{Proof of Theorem~\ref{first}.}
+The contact volume of $\alpha_F$ is $n!$ times the symplectic volume of the unit ball bundle in $T^*M$, and it is the same for all $s$ by \eqref{eq:fin-1}. This is a constant multiple of $\mathcal H(F_s)$. In polar coordinates $|B_x|=\frac1n\int F^{-n}d\theta$. Let $c_x$ be the cone probability measure on $\partial B_x$, that is, $c_x(A)$ is the relative volume in $B_x$ of the cone over $A$. By \eqref{eq:fin-4}
+\[
+  \frac d{ds}\Big|_{s=0}\mathcal B(F_s)
+      =-n\int_M\frac{\omega_n}{|B_x|}\int_{\partial B_x}(Xu)\,dc_x\,dx.
+\]
+The measure $\mu$ is $dx/\omega_n$ times the cone measure of the bodies $B_x^\circ$, where a set $A$ in the boundary has the volume of its cone as measure. The gradient of $\frac12F^2$ maps $B_x$ onto $B_x^\circ$. It is homogeneous of degree one and has Jacobian $\det g_v$. So in terms of $v$
+\[
+  d\mu=\frac{|B_x|}{\omega_n}\det g_v\,dc_x\,dx,\qquad
+  \frac{\omega_n}{|B_x|}\,dc_x\,dx=\frac{\omega_n^2}{|B_x|^2\det g_v}\,d\mu=e^{-2\tau}d\mu.
+\]
+Since $\mu$ is invariant under the flow, we can integrate by parts,
+\[
+  -n\int_Ve^{-2\tau}(Xu)\,d\mu=n\int_Vu\,X(e^{-2\tau})\,d\mu=-2n\int_Vu\,S\,e^{-2\tau}\,d\mu.
+\]
+This is \eqref{eq:fin-2}. It vanishes for all smooth $u$ if and only if $S=0$. If $F$ is reversible, then $\tau$ is even, $S$ is odd, and it is enough to take odd $u$. \qed
+
+\paragraph{Proof of Corollary~\ref{transitive}.}
+Let $S=0$. Then the continuous function $\tau$ is constant on a dense orbit, hence on $V$. So $\det g_v$ depends on $x$ only. By Deicke's theorem \cite{De}, \cite[Theorem~14.4.1]{BCS}, $F$ is Riemannian. For a Riemannian metric $\tau=0$ and $S=0$. This proves (a). If $S=(n+1)cF$, then $\tau$ has the derivative $(n+1)c$ along unit-speed geodesics. It is bounded, so $c=0$, as is well known \cite[Lemma~4.1]{Mo}, and (b) follows from (a). For (c) note that $F$ is Riemannian by (a). The inequality of Blaschke and Santal\'o \cite[\S10.7]{Schn}, $|B||B^\circ|\le\omega_n^2$ for symmetric convex bodies with equality only for ellipsoids, gives $\mathcal B(F')\ge\mathcal H(F')$, with equality only for Riemannian metrics \cite{Du}. The conjugacy preserves the contact volume, so $\mathcal H(F')=\mathcal H(F)=\mathcal B(F)$. \qed
+
+\paragraph{Proof of Theorem~\ref{second}.}
+Write $\log F_s=\log F_0+sa+s^2b+O(s^3)$ on the unit vectors of $g$, with $a=-Xu$ by \eqref{eq:fin-4}. Let $\langle\ \rangle$ be the mean over the unit sphere in $T_xM$. Then
+\[
+  \frac{|B_x|}{\omega_n}=\langle F_s^{-n}\rangle
+     =1-ns\langle a\rangle-ns^2\langle b\rangle+\tfrac{n^2}2s^2\langle a^2\rangle+O(s^3).
+\]
+The function $F_s$ is the support function of $B_x^\circ$. The volume of a convex body with the support function $1+\varphi$ is $\omega_n\big(1+n\langle\varphi\rangle+\frac n2\langle\varphi(\Delta\varphi+(n-1)\varphi)\rangle\big)$ up to terms of order three, where $\Delta$ is the Laplacian of the sphere with eigenvalues $-\lambda_k$. This is the expansion of the volume in mixed volumes, see \cite[\S5.1]{Schn}, since the area measure of order one of the body is $\Delta\varphi+(n-1)(1+\varphi)$ divided by $n-1$. With $\varphi=sa+s^2(b+\frac12a^2)$ we get
+\[
+  \frac{|B_x^\circ|}{\omega_n}=1+ns\langle a\rangle+s^2\Big(n\langle b\rangle
+      +\tfrac n2\sum_k(n-\lambda_k)\langle a_k^2\rangle\Big)+O(s^3).
+\]
+Here the $a_k$ are the components of $a$, which are those in the theorem up to sign. The integral of this over $M$ is constant. So $\int\langle b\rangle=-\frac12\sum(n-\lambda_k)\|a_k\|^2$, where the integral is over $M$ with the volume of $g$, which is also the integral with $\mu$. Insert it into $\omega_n/|B_x|=1+ns\langle a\rangle+s^2(n\langle b\rangle-\frac{n^2}2\langle a^2\rangle+n^2\langle a\rangle^2)+O(s^3)$. The coefficient of $s^2$ in $\mathcal B(F_s)$ is
+\[
+  \sum_k\Big(\tfrac n2(\lambda_k-n)-\tfrac{n^2}2\Big)\|a_k\|^2+n^2\|a_0\|^2
+  =\frac n2\sum_{k\ge1}(\lambda_k-2n)\|a_k\|^2,
+\]
+which is half of \eqref{eq:fin-3}. We have $\lambda_1-2n=-(n+1)$, $\lambda_2=2n$, and $\lambda_3-2n=n+3$.
+
+If $u$ is odd, then $Xu$ is even and only even $k$ occur. The sum is zero if and only if $Xu=q(v,v)$ for a symmetric tensor $q$ on $M$. The integrals of $q$ over closed geodesics vanish, so by a theorem of Croke and Sharafutdinov \cite[Theorem~1.3]{CrS} for negative curvature $q$ is the symmetrized derivative of a one-form $\omega$. Then $X(u-\omega)=0$. The flow has a dense orbit, so $u-\omega$ is constant, and it is zero because it is odd. Conversely $X\omega$ has degree at most two for every one-form $\omega$. The function $\omega(v)$ corresponds to the function $p(\omega^\sharp)$ on the cotangent bundle, which generates the lift of the flow of the vector field $\omega^\sharp$ on $M$. So its contact flow consists of lifts of diffeomorphisms of $M$. \qed
+
+\paragraph{Proof of Corollary~\ref{lengths}.}
+By \cite[Theorem~1.2 and its proof]{D} the homeomorphism is a $C^1$ diffeomorphism that preserves the contact forms and their differentials, hence also the contact volumes. So $\mathcal H(F)=\mathcal H(g)=\operatorname{vol}(N,g)$, and the statement is the inequality of Dur\'an used above. \qed
+
+\paragraph{Descent.}
+For reversible $F$ the function $S$ is smooth and odd. So $u=S$ is a generator of reversible deformations, and by \eqref{eq:fin-2} $\mathcal B$ then has the derivative $-2n\int S^2e^{-2\tau}d\mu$, which is negative unless $S=0$.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{APB}
+J.~C.~\'Alvarez Paiva and F.~Balacheff,
+\emph{Contact geometry and isosystolic inequalities},
+Geom. Funct. Anal. \textbf{24} (2014), 648--669,
+\href{https://arxiv.org/abs/1109.4253}{arXiv:1109.4253}
+
+\bibitem{BCS}
+D.~Bao, S.-S.~Chern, and Z.~Shen,
+\emph{An Introduction to Riemann--Finsler Geometry},
+Springer, 2000.
+
+\bibitem{BCG}
+G.~Besson, G.~Courtois, and S.~Gallot,
+\emph{Entropies et rigidit\'es des espaces localement sym\'etriques de courbure strictement n\'egative},
+Geom. Funct. Anal. \textbf{5} (1995), 731--799.
+
+\bibitem{Bo}
+A.~Borel,
+\emph{Compact Clifford--Klein forms of symmetric spaces},
+Topology \textbf{2} (1963), 111--122.
+
+\bibitem{BK}
+K.~Burns and A.~Katok,
+\emph{Manifolds with non-positive curvature},
+Ergodic Theory Dynam. Systems \textbf{5} (1985), 307--317.
+
+\bibitem{Ca}
+E.~Calabi,
+\emph{On compact, Riemannian manifolds with constant curvature. I},
+Proc. Sympos. Pure Math., Vol.~III, Amer. Math. Soc., Providence, RI, 1961, 155--180.
+
+\bibitem{CS}
+M.~Cossarini and S.~Sabourau,
+\emph{Marked length spectrum and area of surfaces with Anosov geodesic flow},
+\href{https://arxiv.org/abs/2610.32489}{arXiv:2610.32489}
+
+\bibitem{C}
+C.~B.~Croke,
+\emph{Rigidity for surfaces of nonpositive curvature},
+Comment. Math. Helv. \textbf{65} (1990), 150--169.
+
+\bibitem{CrS}
+C.~B.~Croke and V.~A.~Sharafutdinov,
+\emph{Spectral rigidity of a compact negatively curved manifold},
+Topology \textbf{37} (1998), 1265--1273.
+
+\bibitem{DAgeneric}
+I.~D'Ambrosio,
+\emph{Marked length spectrum rigidity holds outside a set of infinite codimension},
+2026, \href{https://doi.org/10.5281/zenodo.25591651}{doi:10.5281/zenodo.25591651}
+
+\bibitem{D}
+I.~D'Ambrosio,
+\emph{A solution to the Burns--Katok conjecture in dimension three},
+\href{https://hexagonmath.org/pdf/2612.08108v2}{Hexagon 2612.08108v2}
+
+\bibitem{De}
+A.~Deicke,
+\emph{\"Uber die Finsler-R\"aume mit $A_i=0$},
+Arch. Math. \textbf{4} (1953), 45--51.
+
+\bibitem{Du}
+C.~E.~Dur\'an,
+\emph{A volume comparison theorem for Finsler manifolds},
+Proc. Amer. Math. Soc. \textbf{126} (1998), 3079--3082.
+
+\bibitem{EGM}
+J.~M.~Espinar, J.~A.~G\'alvez, and P.~Mira,
+\emph{Hypersurfaces in $\mathbb H^{n+1}$ and conformally invariant equations: the generalized Christoffel and Nirenberg problems},
+J. Eur. Math. Soc. \textbf{11} (2009), 903--939,
+\href{https://arxiv.org/abs/0706.2314}{arXiv:0706.2314}
+
+\bibitem{GBR}
+A.~J.~Garc\'ia, J.~Barbosa Gomes, and R.~O.~Ruggiero,
+\emph{On rigidity of Finsler manifolds without conjugate points and with constant S-curvature},
+\href{https://arxiv.org/abs/2608.08387}{arXiv:2608.08387}
+
+\bibitem{GiT}
+D.~Gilbarg and N.~S.~Trudinger,
+\emph{Elliptic Partial Differential Equations of Second Order},
+Springer, 2001.
+
+\bibitem{GoelNear}
+D.~Goel,
+\emph{Marked geodesic lengths determine a negatively curved metric up to finitely many choices, given curvature bounds},
+2026, \href{https://doi.org/10.5281/zenodo.25810738}{doi:10.5281/zenodo.25810738}
+
+\bibitem{GoelGaps}
+D.~Goel,
+\emph{If the Burns--Katok (1985) conjecture fails, the natural measures of its failure agree up to constants},
+2026, \href{https://doi.org/10.5281/zenodo.25811283}{doi:10.5281/zenodo.25811283}
+
+\bibitem{GoelAnosov}
+D.~Goel,
+\emph{Burns--Katok (1985) Conjecture Holds Under Global 1/5-Pinching in Dimensions 4--7},
+2026, \href{https://doi.org/10.5281/zenodo.25821088}{doi:10.5281/zenodo.25821088}
+
+\bibitem{GoelAlmostSym}
+D.~Goel,
+\emph{The Croke--Dairbekov--Sharafutdinov (2000) Conjecture Holds for Almost Locally Symmetric Manifolds},
+2026, \href{https://doi.org/10.5281/zenodo.25855933}{doi:10.5281/zenodo.25855933}
+
+\bibitem{GVW}
+P.~Guan, J.~Viaclovsky, and G.~Wang,
+\emph{Some properties of the Schouten tensor and applications to conformal geometry},
+Trans. Amer. Math. Soc. \textbf{355} (2003), 925--933,
+\href{https://arxiv.org/abs/math/0203138}{arXiv:math/0203138}
+
+\bibitem{GW}
+P.~Guan and G.~Wang,
+\emph{A fully nonlinear conformal flow on locally conformally flat manifolds},
+J. Reine Angew. Math. \textbf{557} (2003), 219--238.
+
+\bibitem{Ha}
+U.~Hamenst\"adt,
+\emph{Cocycles, symplectic structures and intersection},
+Geom. Funct. Anal. \textbf{9} (1999), 90--140.
+
+\bibitem{HL}
+Y.~Hu and H.~Li,
+\emph{Blaschke--Santal\'o type inequalities and quermassintegral inequalities in space forms},
+\href{https://arxiv.org/abs/2207.04281}{arXiv:2207.04281}
+
+\bibitem{Kh}
+I.~Khavkine,
+\emph{The Calabi complex and Killing sheaf cohomology},
+J. Geom. Phys. \textbf{113} (2017), 131--169,
+\href{https://arxiv.org/abs/1409.7212}{arXiv:1409.7212}
+
+\bibitem{Mal}
+A.~I.~Malcev,
+\emph{On the faithful representation of infinite groups by matrices},
+Mat. Sb. \textbf{8} (1940), 405--422.
+
+\bibitem{Mo}
+X.~Mo,
+\emph{A global classification result for Randers metrics of scalar curvature on closed manifolds},
+Nonlinear Anal. \textbf{69} (2008), 2996--3004.
+
+\bibitem{O}
+J.-P.~Otal,
+\emph{Le spectre marqu\'e des longueurs des surfaces \`a courbure n\'egative},
+Ann. of Math. (2) \textbf{131} (1990), 151--162.
+
+\bibitem{Schn}
+R.~Schneider,
+\emph{Convex Bodies: The Brunn--Minkowski Theory}, second edition,
+Cambridge University Press, 2014.
+
+\bibitem{Sh1}
+Z.~Shen,
+\emph{Volume comparison and its applications in Riemann--Finsler geometry},
+Adv. Math. \textbf{128} (1997), 306--328.
+
+\bibitem{Sh2}
+Z.~Shen,
+\emph{Finsler manifolds with nonpositive flag curvature and constant S-curvature},
+Math. Z. \textbf{249} (2005), 625--639,
+\href{https://arxiv.org/abs/math/0311232}{arXiv:math/0311232}
+
+\bibitem{V1}
+J.~Viaclovsky,
+\emph{Conformal geometry, contact geometry, and the calculus of variations},
+Duke Math. J. \textbf{101} (2000), 283--316.
+
+\bibitem{V2}
+J.~Viaclovsky,
+\emph{Conformally invariant Monge--Amp\`ere equations: global solutions},
+Trans. Amer. Math. Soc. \textbf{352} (2000), 4371--4379.
+
+\bibitem{WPB}
+P.~Wu and Q.~Peng,
+\emph{Marked length spectrum rigidity under a curvature condition on balls},
+2026, \href{https://zenodo.org/records/25646810}{Zenodo 25646810}
+
+\bibitem{WPI}
+P.~Wu and Q.~Peng,
+\emph{Marked lengths and a one-sided curvature interval},
+2026, \href{https://zenodo.org/records/25646689}{Zenodo 25646689}
+
+\bibitem{WPSmooth}
+P.~Wu and Q.~Peng,
+\emph{Smooth conjugacy of contact Anosov flows and volume from marked lengths},
+2026, \href{https://zenodo.org/records/25645687}{Zenodo 25645687}
+
+\end{thebibliography}
+
+\end{document}
