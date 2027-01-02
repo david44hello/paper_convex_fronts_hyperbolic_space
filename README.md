@@ -14,7 +14,7 @@ In Part I, let S be a closed convex hypersurface in a negatively curved Hadamard
 
 - `paper/convex_fronts_hyperbolic_space_v2.pdf`: the paper (v2, 20 pages).
 - `paper/convex_fronts_hyperbolic_space_v2.tex`: its LaTeX source.
-- `lean/`: placeholder folder (will hold the Lean proof of this paper when available).
+- `lean/`: Lean 4 proofs and verification instructions (see [lean/README.md](lean/README.md)).
 - `SHA256SUMS`: checksums of the files.
 
 Earlier versions remain available at their tags.
@@ -22,6 +22,7 @@ Earlier versions remain available at their tags.
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now. All rights reserved.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
